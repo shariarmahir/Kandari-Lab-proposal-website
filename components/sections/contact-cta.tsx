@@ -1,12 +1,16 @@
-import { DotFieldCanvas } from "@/components/dot-field-canvas";
+import { WaveGridBackground } from "@/components/ui/wave-grid-background";
 import { ScrambleText } from "@/components/scramble-text";
 
 export function ContactCta() {
   return (
     <section id="contact" className="px-4 pb-8 sm:px-8">
-      <div className="relative mx-auto max-w-[1280px] overflow-hidden bg-[#08090A] px-4 py-22 text-center text-[#F2F3F5] sm:px-8">
-        <DotFieldCanvas dark className="opacity-55" />
-        <div className="relative">
+      <div className="relative mx-auto max-w-[1280px] overflow-hidden bg-[#08090A] py-22 text-center text-[#F2F3F5]">
+        <WaveGridBackground
+          colorBase="#08090A"
+          colorHigh="#2E86F5"
+          className="absolute inset-0"
+        />
+        <div className="relative px-4 sm:px-8">
           <div className="mx-auto mb-6 flex h-6.5 w-6.5 items-center justify-center border border-white/20 text-[10px] font-semibold">
             K
           </div>
