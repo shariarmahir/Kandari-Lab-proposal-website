@@ -22,7 +22,6 @@ export function ScrambleText({ children, className }: ScrambleTextProps) {
       "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReduced) {
-      setDisplay(children);
       return;
     }
 
