@@ -26,12 +26,14 @@ export function ScrambleText({ children, className }: ScrambleTextProps) {
       return;
     }
 
+    let intervalId: ReturnType<typeof setInterval> | undefined;
+
     const run = () => {
       if (done.current) return;
       done.current = true;
       const chars = [...children];
       let f = 0;
-      const id = setInterval(() => {
+      intervalId = setInterval(() => {
         f++;
         const lead = (f - 4) * 1.15;
         setDisplay(
@@ -43,7 +45,7 @@ export function ScrambleText({ children, className }: ScrambleTextProps) {
             .join(""),
         );
         if (f > chars.length / 1.15 + 6) {
-          clearInterval(id);
+          clearInterval(intervalId);
           setDisplay(children);
         }
       }, 32);
@@ -51,7 +53,9 @@ export function ScrambleText({ children, className }: ScrambleTextProps) {
 
     if (!("IntersectionObserver" in window)) {
       run();
-      return;
+      return () => {
+        if (intervalId) clearInterval(intervalId);
+      };
     }
     const io = new IntersectionObserver(
       (entries) => {
@@ -65,7 +69,10 @@ export function ScrambleText({ children, className }: ScrambleTextProps) {
       { threshold: 0.35 },
     );
     io.observe(el);
-    return () => io.disconnect();
+    return () => {
+      if (intervalId) clearInterval(intervalId);
+      io.disconnect();
+    };
   }, [children]);
 
   return (
