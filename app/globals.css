@@ -135,8 +135,8 @@
 }
 
 @theme inline {
-  --font-body: var(--font-jetbrains-mono), ui-monospace, monospace;
-  --font-heading: var(--font-martian-mono), ui-monospace, monospace;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
   --color-bg: #f2f3f5;
   --color-ink: #0b0c0d;
   --color-accent: #2e86f5;
