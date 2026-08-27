@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "./data-room/data-room.css";
+@import "./proposal.css";
 
 @custom-variant dark (&:is(.dark *));
 

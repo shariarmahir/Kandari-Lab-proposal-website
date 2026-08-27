@@ -1,0 +1,351 @@
+/* ------------------------------------------------------------------ */
+/* Data Room theme                                                      */
+/*                                                                      */
+/* The dashboard shipped as a standalone Tailwind v3 app with its own   */
+/* palette. This file ports those tokens to Tailwind v4 and confines    */
+/* them to `.dashboard-scope` so the marketing site's own theme in      */
+/* app/globals.css is never touched.                                    */
+/* ------------------------------------------------------------------ */
+
+@theme {
+  /* Brand colours the dashboard components reference directly:
+     text-clinic, from-clinic, to-aura, bg-flag/10, ring-aura/20 ... */
+  --color-clinic: #1e6fd9;
+  --color-aura: #0fb5a6;
+  --color-flag: #f5a524;
+  --color-collab: #7c5cfc;
+  /* Positive/negative accents used by StatTile and the return figures.
+     Match the hexes the chart series already use. */
+  --color-thrive: #16a34a;
+  --color-burn: #e5484d;
+
+  --font-display: var(--font-dashboard-display), ui-sans-serif, system-ui, sans-serif;
+  --font-bangla: var(--font-dashboard-bangla), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgba(11, 23, 41, 0.04), 0 2px 8px rgba(11, 23, 41, 0.05);
+  --shadow-lift: 0 6px 16px rgba(11, 23, 41, 0.1), 0 2px 4px rgba(11, 23, 41, 0.06);
+
+  --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-rise-in: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-accordion-down: accordion-down 0.22s ease-out;
+  --animate-accordion-up: accordion-up 0.22s ease-out;
+
+}
+
+@keyframes pulse-ring {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 111, 217, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(30, 111, 217, 0);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Scoped palette                                                       */
+/*                                                                      */
+/* The original used Tailwind v3 HSL triplets (`var(--primary)`).  */
+/* Two sets are defined: the bare `--primary: 213 74% 48%` triplets,    */
+/* which the chart code still reads via hsl(var(--…)), and the resolved */
+/* `--color-*` values that Tailwind v4 utilities resolve against.       */
+/* ------------------------------------------------------------------ */
+
+.dashboard-scope {
+  --dash-background: 214 40% 98%;
+  --dash-foreground: 215 55% 10%;
+  --dash-card: 0 0% 100%;
+  --dash-card-foreground: 215 55% 10%;
+  --dash-popover: 0 0% 100%;
+  --dash-popover-foreground: 215 55% 10%;
+  --dash-primary: 213 74% 48%;
+  --dash-primary-foreground: 0 0% 100%;
+  --dash-secondary: 214 32% 95%;
+  --dash-secondary-foreground: 215 45% 18%;
+  --dash-muted: 214 32% 95%;
+  --dash-muted-foreground: 215 16% 45%;
+  --dash-accent: 174 85% 38%;
+  --dash-accent-foreground: 0 0% 100%;
+  --dash-destructive: 358 75% 59%;
+  --dash-destructive-foreground: 0 0% 100%;
+  --dash-border: 214 28% 89%;
+  --dash-input: 214 28% 89%;
+  --dash-ring: 213 74% 48%;
+  --radius: 0.9rem;
+
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  /*
+   * The host's `@theme inline` in app/globals.css already maps every
+   * --color-* token to a plain name (--card, --primary, ...). Overriding
+   * those names here is what makes `bg-card`, `text-muted-foreground` and
+   * friends resolve inside this scope. They must be COMPLETE colours: the
+   * host resolves them with no hsl() wrapper, so a bare "0 0% 100%" triplet
+   * yields an invalid colour and the utility silently renders transparent.
+   */
+  --background: hsl(var(--dash-background));
+  --foreground: hsl(var(--dash-foreground));
+  --card: hsl(var(--dash-card));
+  --card-foreground: hsl(var(--dash-card-foreground));
+  --popover: hsl(var(--dash-popover));
+  --popover-foreground: hsl(var(--dash-popover-foreground));
+  --primary: hsl(var(--dash-primary));
+  --primary-foreground: hsl(var(--dash-primary-foreground));
+  --secondary: hsl(var(--dash-secondary));
+  --secondary-foreground: hsl(var(--dash-secondary-foreground));
+  --muted: hsl(var(--dash-muted));
+  --muted-foreground: hsl(var(--dash-muted-foreground));
+  --accent: hsl(var(--dash-accent));
+  --accent-foreground: hsl(var(--dash-accent-foreground));
+  --destructive: hsl(var(--dash-destructive));
+  --destructive-foreground: hsl(var(--dash-destructive-foreground));
+  --border: hsl(var(--dash-border));
+  --input: hsl(var(--dash-input));
+  --ring: hsl(var(--dash-ring));
+
+  min-height: 100vh;
+  color: hsl(var(--dash-foreground));
+  background-color: hsl(var(--dash-background));
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, rgba(30, 111, 217, 0.09), transparent 62%),
+    radial-gradient(880px 460px at 96% 2%, rgba(15, 181, 166, 0.1), transparent 60%),
+    radial-gradient(760px 520px at 50% 108%, rgba(124, 92, 252, 0.07), transparent 62%);
+  background-attachment: fixed;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Dark mode is toggled by the dashboard header writing `.dark` onto <html>.
+   Scoping the override to `.dashboard-scope` means that class only repaints
+   this route — the marketing pages have no dark styles bound to it. */
+.dark .dashboard-scope {
+  --dash-background: 216 44% 7%;
+  --dash-foreground: 210 40% 96%;
+  --dash-card: 216 40% 10%;
+  --dash-card-foreground: 210 40% 96%;
+  --dash-popover: 216 40% 10%;
+  --dash-popover-foreground: 210 40% 96%;
+  --dash-primary: 213 90% 62%;
+  --dash-primary-foreground: 216 44% 7%;
+  --dash-secondary: 216 32% 16%;
+  --dash-secondary-foreground: 210 40% 96%;
+  --dash-muted: 216 32% 16%;
+  --dash-muted-foreground: 215 20% 65%;
+  --dash-accent: 174 70% 45%;
+  --dash-accent-foreground: 216 44% 7%;
+  --dash-destructive: 358 70% 62%;
+  --dash-destructive-foreground: 0 0% 100%;
+  --dash-border: 216 28% 20%;
+  --dash-input: 216 28% 20%;
+  --dash-ring: 213 90% 62%;
+
+  background-image:
+    radial-gradient(1100px 520px at 8% -8%, rgba(30, 111, 217, 0.2), transparent 62%),
+    radial-gradient(880px 460px at 96% 2%, rgba(15, 181, 166, 0.16), transparent 60%),
+    radial-gradient(760px 520px at 50% 108%, rgba(124, 92, 252, 0.14), transparent 62%);
+}
+
+.dashboard-scope * {
+  border-color: hsl(var(--dash-border));
+}
+
+/* ------------------------------------------------------------------ */
+/* Utilities the dashboard components use                               */
+/* ------------------------------------------------------------------ */
+
+.dashboard-scope .tnum,
+.dashboard-scope.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Hairline gradient edge used on section headers and the ask panel. */
+.dashboard-scope .rule-gradient {
+  background: linear-gradient(
+    90deg,
+    rgba(30, 111, 217, 0.55),
+    rgba(15, 181, 166, 0.45),
+    rgba(124, 92, 252, 0.4),
+    transparent
+  );
+}
+
+.dashboard-scope .glass {
+  background: color-mix(in srgb, var(--card) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.dashboard-scope .sheen {
+  background-image: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--primary) 12%, transparent) 45%,
+    transparent 70%
+  );
+  background-size: 200% 100%;
+}
+
+.dashboard-scope .scrollbar-slim::-webkit-scrollbar {
+  height: 8px;
+  width: 8px;
+}
+
+.dashboard-scope .scrollbar-slim::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 999px;
+}
+
+/* Recharts inherits SVG focus outlines; keep keyboard focus visible everywhere else. */
+.dashboard-scope :focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-scope *,
+  .dashboard-scope *::before,
+  .dashboard-scope *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Responsive & touch behaviour                                         */
+/* ------------------------------------------------------------------ */
+
+.dashboard-scope {
+  /* Long page, sticky header: anchor jumps and scroll-into-view must clear it. */
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem;
+
+  /* Never let a stray wide child force the whole page sideways. */
+  overflow-x: clip;
+
+  /* Notched and rounded displays. */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-scope {
+    scroll-behavior: auto;
+  }
+}
+
+/* Horizontal scrollers get momentum on iOS and stop chaining to the page. */
+.dashboard-scope [data-scroll-x],
+.dashboard-scope .scrollbar-slim {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+}
+
+/* A wide table gives no hint that it scrolls. Fade the right edge while there
+   is more to reveal; `local` attachment makes the fade ride the scroll, so it
+   disappears once the reader reaches the end. Scoped to the table wrapper so
+   the tab strip keeps its own background. */
+.dashboard-scope [role="region"][aria-label="Scrollable table"] {
+  background:
+    linear-gradient(to right, var(--card), transparent) left center / 20px 100% no-repeat local,
+    linear-gradient(to left, var(--card), transparent) right center / 20px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(11, 23, 41, 0.13), transparent) left center / 10px 100% no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(11, 23, 41, 0.13), transparent) right center / 10px 100% no-repeat scroll;
+}
+
+/*
+ * Grid and flex items default to `min-width: auto`, so an intrinsically wide
+ * child (a data table, a chart legend) can force its track wider than the
+ * container instead of shrinking. That is what pushed the cap-table cards to
+ * 499px inside a 316px grid on a phone. Let every track shrink; anything that
+ * genuinely needs the width gets its own scroll container.
+ */
+.dashboard-scope :is([class*="grid"], [class*="flex"]) > * {
+  min-width: 0;
+}
+
+/* Keyboard focus on a scroll region should be obvious but not shouty. */
+.dashboard-scope [role="region"][tabindex="0"]:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: -2px;
+}
+
+/* Coarse pointers: enforce the 44px comfortable-touch minimum on controls
+   that are visually smaller, without changing their painted size. */
+@media (pointer: coarse) {
+  /*
+   * Touch size is a property of the INPUT DEVICE, not the viewport. The
+   * `sm:` variants that shrink these controls key off width, so a tablet at
+   * 834px reverted to 32-36px targets while still being finger-driven.
+   * Enforce the 44px minimum wherever the pointer is coarse.
+   */
+  .dashboard-scope button,
+  .dashboard-scope a[href],
+  .dashboard-scope [role="tab"],
+  .dashboard-scope [role="switch"] {
+    touch-action: manipulation;
+    min-height: 44px;
+  }
+
+  /* min-height alone would top-align the label inside the taller box. */
+  .dashboard-scope button,
+  .dashboard-scope [role="tab"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Icon-only controls need the width too, and inline links must stay inline. */
+  .dashboard-scope button:not(:has(> :not(svg))) {
+    min-width: 44px;
+  }
+
+  .dashboard-scope a[href]:not([class*="rounded"]):not([class*="flex"]) {
+    min-height: 0;
+  }
+
+  .dashboard-scope [role="slider"] {
+    /* Sliders are dragged, not tapped — widen the grab area only. */
+    touch-action: pan-y;
+  }
+}
+
+/* Very small phones: stop long monospace figures from forcing overflow. */
+@media (max-width: 400px) {
+  .dashboard-scope .tnum {
+    font-size: 0.95em;
+  }
+}
