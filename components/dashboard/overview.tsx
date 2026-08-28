@@ -17,7 +17,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { AnimatedNumber, Reveal, SectionHeading, StatTile } from "./primitives";
 import { bdt, bdtCompact, multiple, pct } from "@/lib/model/format";
 
-export function RiskBanner() {
+export function OpenDecisions() {
   return (
     <Reveal>
       <Card className="overflow-hidden border-flag/40">
@@ -26,11 +26,11 @@ export function RiskBanner() {
           <div className="mb-1 flex items-center gap-2">
             <AlertTriangle className="h-4 w-4 text-flag" />
             <h3 className="font-display text-sm font-bold uppercase tracking-wider">
-              Read before you pitch this deck
+              Two decisions still open
             </h3>
           </div>
           <p className="mb-2 text-sm text-muted-foreground">
-            Two items in this model need a decision before the first taka of marketing is spent.
+            Neither changes a figure in this model, but both are cheaper to settle now than after the round closes.
           </p>
           <Accordion type="single" collapsible defaultValue="brand">
             <AccordionItem value="brand">

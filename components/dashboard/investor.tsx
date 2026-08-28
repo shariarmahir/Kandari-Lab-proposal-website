@@ -226,7 +226,7 @@ const TERMS = [
 
 export function DealTermsSection() {
   return (
-    <section aria-labelledby="deal-terms">
+    <section id="deal-terms" aria-labelledby="deal-terms">
       <SectionHeading
         eyebrow="Before you sign"
         title="Four terms to fix while you still have leverage"

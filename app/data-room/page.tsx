@@ -4,7 +4,8 @@ import * as React from "react";
 import { ModelProvider } from "@/lib/store";
 import { TooltipProvider } from "@/components/ui/dashboard/tooltip";
 import { Header } from "@/components/dashboard/header";
-import { AskPanel, KpiGrid, RiskBanner } from "@/components/dashboard/overview";
+import { AskPanel, KpiGrid, OpenDecisions } from "@/components/dashboard/overview";
+import { OpportunityHero } from "@/components/dashboard/opportunity";
 import { CostSection, FunnelSection, RevenueSection, RunwaySection } from "@/components/dashboard/charts";
 import {
   MarketSection,
@@ -25,7 +26,7 @@ export default function DataRoomPage() {
           <Header />
 
           <main className="mx-auto w-full max-w-[1440px] space-y-8 overflow-x-clip px-3 py-5 sm:space-y-10 sm:px-6 sm:py-8 lg:space-y-14">
-            <RiskBanner />
+            <OpportunityHero />
             <KpiGrid />
             <AskPanel />
             <RevenueSection />
@@ -39,6 +40,7 @@ export default function DataRoomPage() {
             <MarketSection />
             <CapTableSection />
             <DealTermsSection />
+            <OpenDecisions />
             <MonthlyTableSection />
 
             <Separator />
