@@ -24,14 +24,14 @@ export function CapTableSection() {
   const v = model.valuation;
 
   const proposed = [
-    { name: "Founder(s)", value: 0.8, color: "#1E6FD9" },
-    { name: "ESOP pool", value: 0, color: "#0FB5A6" },
-    { name: "Investor", value: 0.2, color: "#7C5CFC" },
+    { name: "Founder(s)", value: 0.8, color: "#00D4AA" },
+    { name: "ESOP pool", value: 0, color: "#0EA5E9" },
+    { name: "Investor", value: 0.2, color: "#A855F7" },
   ];
   const recommended = [
-    { name: "Founder(s)", value: 0.7, color: "#1E6FD9" },
-    { name: "ESOP pool", value: 0.1, color: "#0FB5A6" },
-    { name: "Investor", value: 0.2, color: "#7C5CFC" },
+    { name: "Founder(s)", value: 0.7, color: "#00D4AA" },
+    { name: "ESOP pool", value: 0.1, color: "#0EA5E9" },
+    { name: "Investor", value: 0.2, color: "#A855F7" },
   ];
 
   const returns = v.cases.map((c) => ({
@@ -99,7 +99,7 @@ export function CapTableSection() {
                       {returns.map((r) => (
                         <Cell
                           key={r.label}
-                          fill={r.label === "Downside" ? "#F5A524" : r.label === "Base" ? "#1E6FD9" : "#16A34A"}
+                          fill={r.label === "Downside" ? "#F59E0B" : r.label === "Base" ? "#00D4AA" : "#22C55E"}
                         />
                       ))}
                       <LabelList
@@ -244,7 +244,7 @@ export function DealTermsSection() {
                       t.tone === "danger"
                         ? "bg-burn/10 text-burn"
                         : t.tone === "warning"
-                          ? "bg-flag/15 text-[#9A5B00]"
+                          ? "bg-flag/15 text-flag"
                           : "bg-clinic/10 text-clinic"
                     }`}
                   >

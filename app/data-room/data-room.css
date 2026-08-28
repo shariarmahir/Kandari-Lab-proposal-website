@@ -1,44 +1,52 @@
 /* ------------------------------------------------------------------ */
 /* Data Room theme                                                      */
 /*                                                                      */
-/* The dashboard shipped as a standalone Tailwind v3 app with its own   */
-/* palette. This file ports those tokens to Tailwind v4 and confines    */
-/* them to `.dashboard-scope` so the marketing site's own theme in      */
-/* app/globals.css is never touched.                                    */
+/* The Data Room is the landing page evidence layer, so it wears the    */
+/* same skin: near-black ground, glass panels on hairline borders, teal */
+/* primary with a sky secondary. Tokens are confined to                 */
+/* `.dashboard-scope` so the marketing theme in app/globals.css is      */
+/* never touched.                                                       */
+/*                                                                      */
+/* Only the ink changes here. Every figure, series and formula is       */
+/* untouched — the brand tokens the charts already reference by name    */
+/* are simply re-pointed at the landing palette.                        */
 /* ------------------------------------------------------------------ */
 
 @theme {
-  /* Brand colours the dashboard components reference directly:
-     text-clinic, from-clinic, to-aura, bg-flag/10, ring-aura/20 ... */
-  --color-clinic: #1e6fd9;
-  --color-aura: #0fb5a6;
-  --color-flag: #f5a524;
-  --color-collab: #7c5cfc;
-  /* Positive/negative accents used by StatTile and the return figures.
-     Match the hexes the chart series already use. */
-  --color-thrive: #16a34a;
-  --color-burn: #e5484d;
+  /* Brand tokens the dashboard references directly (text-clinic,
+     from-clinic, to-aura, bg-flag/10, ring-aura/20 ...). These now carry
+     the landing page hexes, so every chart series repaints to match
+     without a single data edit. */
+  --color-clinic: #00d4aa; /* was #1e6fd9 — landing primary   */
+  --color-aura: #0ea5e9; /* was #0fb5a6 — landing secondary */
+  --color-flag: #f59e0b; /* landing gold                    */
+  --color-collab: #a855f7; /* landing purple                  */
+  --color-thrive: #22c55e; /* landing green                   */
+  --color-burn: #ef4444; /* landing red                     */
 
-  --font-display: var(--font-dashboard-display), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-bricolage-var), "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
   --font-bangla: var(--font-dashboard-bangla), ui-sans-serif, system-ui, sans-serif;
 
-  --shadow-card: 0 1px 2px rgba(11, 23, 41, 0.04), 0 2px 8px rgba(11, 23, 41, 0.05);
-  --shadow-lift: 0 6px 16px rgba(11, 23, 41, 0.1), 0 2px 4px rgba(11, 23, 41, 0.06);
+  /* Depth on a dark ground comes from shadow spread, not from the soft
+     navy drop shadows a light theme uses. */
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 2px 12px rgba(0, 0, 0, 0.45);
+  --shadow-lift:
+    0 25px 60px rgba(0, 0, 0, 0.55), 0 0 40px rgba(0, 212, 170, 0.06),
+    0 1px 0 rgba(255, 255, 255, 0.06) inset;
 
   --animate-pulse-ring: pulse-ring 2.6s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   --animate-rise-in: rise-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-accordion-down: accordion-down 0.22s ease-out;
   --animate-accordion-up: accordion-up 0.22s ease-out;
-
 }
 
 @keyframes pulse-ring {
   0%,
   100% {
-    box-shadow: 0 0 0 0 rgba(30, 111, 217, 0.45);
+    box-shadow: 0 0 0 0 rgba(0, 212, 170, 0.45);
   }
   50% {
-    box-shadow: 0 0 0 6px rgba(30, 111, 217, 0);
+    box-shadow: 0 0 0 6px rgba(0, 212, 170, 0);
   }
 }
 
@@ -71,37 +79,49 @@
   }
 }
 
+/* Slow sweep across the section rules, echoing the rotating shimmer
+   border on the landing page but far cheaper to paint. */
+@keyframes rule-sweep {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Scoped palette                                                       */
 /*                                                                      */
-/* The original used Tailwind v3 HSL triplets (`var(--primary)`).  */
-/* Two sets are defined: the bare `--primary: 213 74% 48%` triplets,    */
-/* which the chart code still reads via hsl(var(--…)), and the resolved */
-/* `--color-*` values that Tailwind v4 utilities resolve against.       */
+/* Dark is the default now, matching the landing page. The `--dash-*`   */
+/* HSL triplets stay because chart code reads them via hsl(var(--…));   */
+/* the plain names below are the complete colours Tailwind v4 utilities */
+/* resolve against.                                                     */
 /* ------------------------------------------------------------------ */
 
 .dashboard-scope {
-  --dash-background: 214 40% 98%;
-  --dash-foreground: 215 55% 10%;
-  --dash-card: 0 0% 100%;
-  --dash-card-foreground: 215 55% 10%;
-  --dash-popover: 0 0% 100%;
-  --dash-popover-foreground: 215 55% 10%;
-  --dash-primary: 213 74% 48%;
-  --dash-primary-foreground: 0 0% 100%;
-  --dash-secondary: 214 32% 95%;
-  --dash-secondary-foreground: 215 45% 18%;
-  --dash-muted: 214 32% 95%;
-  --dash-muted-foreground: 215 16% 45%;
-  --dash-accent: 174 85% 38%;
-  --dash-accent-foreground: 0 0% 100%;
-  --dash-destructive: 358 75% 59%;
+  /* #050505 ground, #161616 cards — the landing kprimary/kcard pair. */
+  --dash-background: 0 0% 2%;
+  --dash-foreground: 0 0% 100%;
+  --dash-card: 0 0% 8.6%;
+  --dash-card-foreground: 0 0% 100%;
+  --dash-popover: 0 0% 8.6%;
+  --dash-popover-foreground: 0 0% 100%;
+  --dash-primary: 168 100% 42%;
+  --dash-primary-foreground: 0 0% 4%;
+  --dash-secondary: 0 0% 13%;
+  --dash-secondary-foreground: 0 0% 100%;
+  --dash-muted: 0 0% 13%;
+  --dash-muted-foreground: 0 0% 64%;
+  --dash-accent: 199 89% 48%;
+  --dash-accent-foreground: 0 0% 4%;
+  --dash-destructive: 0 84% 60%;
   --dash-destructive-foreground: 0 0% 100%;
-  --dash-border: 214 28% 89%;
-  --dash-input: 214 28% 89%;
-  --dash-ring: 213 74% 48%;
-  --radius: 0.9rem;
+  --dash-border: 0 0% 100%;
+  --dash-input: 0 0% 100%;
+  --dash-ring: 168 100% 42%;
 
+  --radius: 0.9rem;
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -109,12 +129,15 @@
   --radius-2xl: calc(var(--radius) * 1.8);
 
   /*
-   * The host's `@theme inline` in app/globals.css already maps every
+   * The host `@theme inline` in app/globals.css already maps every
    * --color-* token to a plain name (--card, --primary, ...). Overriding
    * those names here is what makes `bg-card`, `text-muted-foreground` and
    * friends resolve inside this scope. They must be COMPLETE colours: the
    * host resolves them with no hsl() wrapper, so a bare "0 0% 100%" triplet
    * yields an invalid colour and the utility silently renders transparent.
+   *
+   * Borders are the exception — on a dark ground a solid hairline reads as
+   * a hard edge, so they carry the landing low-alpha white instead.
    */
   --background: hsl(var(--dash-background));
   --foreground: hsl(var(--dash-foreground));
@@ -132,54 +155,105 @@
   --accent-foreground: hsl(var(--dash-accent-foreground));
   --destructive: hsl(var(--dash-destructive));
   --destructive-foreground: hsl(var(--dash-destructive-foreground));
-  --border: hsl(var(--dash-border));
-  --input: hsl(var(--dash-input));
+  --border: hsl(var(--dash-border) / 0.08);
+  --input: hsl(var(--dash-input) / 0.12);
   --ring: hsl(var(--dash-ring));
 
   min-height: 100vh;
   color: hsl(var(--dash-foreground));
-  background-color: hsl(var(--dash-background));
+  background-color: #050505;
+  /* The same three-lobe wash as the landing hero, in the landing hues. */
   background-image:
-    radial-gradient(1100px 520px at 8% -8%, rgba(30, 111, 217, 0.09), transparent 62%),
-    radial-gradient(880px 460px at 96% 2%, rgba(15, 181, 166, 0.1), transparent 60%),
-    radial-gradient(760px 520px at 50% 108%, rgba(124, 92, 252, 0.07), transparent 62%);
+    radial-gradient(1100px 520px at 8% -8%, rgba(0, 212, 170, 0.1), transparent 62%),
+    radial-gradient(880px 460px at 96% 2%, rgba(14, 165, 233, 0.09), transparent 60%),
+    radial-gradient(760px 520px at 50% 108%, rgba(168, 85, 247, 0.07), transparent 62%);
   background-attachment: fixed;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
 }
 
-/* Dark mode is toggled by the dashboard header writing `.dark` onto <html>.
-   Scoping the override to `.dashboard-scope` means that class only repaints
-   this route — the marketing pages have no dark styles bound to it. */
+/*
+ * The header theme toggle writes `.dark` onto <html>. The Data Room is
+ * dark by default now, so that switch reads as "even darker": the wash is
+ * dropped and the cards sink toward the ground for a flatter, quieter
+ * surface. A light mode is deliberately not offered — it would clash with
+ * the landing page this route sits behind.
+ */
 .dark .dashboard-scope {
-  --dash-background: 216 44% 7%;
-  --dash-foreground: 210 40% 96%;
-  --dash-card: 216 40% 10%;
-  --dash-card-foreground: 210 40% 96%;
-  --dash-popover: 216 40% 10%;
-  --dash-popover-foreground: 210 40% 96%;
-  --dash-primary: 213 90% 62%;
-  --dash-primary-foreground: 216 44% 7%;
-  --dash-secondary: 216 32% 16%;
-  --dash-secondary-foreground: 210 40% 96%;
-  --dash-muted: 216 32% 16%;
-  --dash-muted-foreground: 215 20% 65%;
-  --dash-accent: 174 70% 45%;
-  --dash-accent-foreground: 216 44% 7%;
-  --dash-destructive: 358 70% 62%;
-  --dash-destructive-foreground: 0 0% 100%;
-  --dash-border: 216 28% 20%;
-  --dash-input: 216 28% 20%;
-  --dash-ring: 213 90% 62%;
+  --dash-card: 0 0% 6.5%;
+  --dash-popover: 0 0% 6.5%;
+  --dash-secondary: 0 0% 11%;
+  --dash-muted: 0 0% 11%;
+  --dash-muted-foreground: 0 0% 58%;
 
   background-image:
-    radial-gradient(1100px 520px at 8% -8%, rgba(30, 111, 217, 0.2), transparent 62%),
-    radial-gradient(880px 460px at 96% 2%, rgba(15, 181, 166, 0.16), transparent 60%),
-    radial-gradient(760px 520px at 50% 108%, rgba(124, 92, 252, 0.14), transparent 62%);
+    radial-gradient(1100px 520px at 8% -8%, rgba(0, 212, 170, 0.05), transparent 62%),
+    radial-gradient(880px 460px at 96% 2%, rgba(14, 165, 233, 0.045), transparent 60%);
+}
+
+/* The noise film the landing page paints over everything. */
+.dashboard-scope::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Content sits above the noise film. */
+.dashboard-scope > * {
+  position: relative;
+  z-index: 1;
 }
 
 .dashboard-scope * {
-  border-color: hsl(var(--dash-border));
+  border-color: var(--border);
+}
+
+/* ------------------------------------------------------------------ */
+/* Surfaces                                                             */
+/*                                                                      */
+/* Cards become the landing `.glass`: a translucent white film over the  */
+/* ground rather than an opaque panel, with the same lift on hover.      */
+/* ------------------------------------------------------------------ */
+
+.dashboard-scope [class*="bg-card"] {
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+
+/* Popovers, tooltips and menus have to stay legible over a chart, so they
+   take the landing `.glass-strong` treatment and a real ground behind it. */
+.dashboard-scope [class*="bg-popover"] {
+  background: color-mix(in srgb, #101010 88%, transparent);
+  -webkit-backdrop-filter: blur(40px) saturate(140%);
+  backdrop-filter: blur(40px) saturate(140%);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+/* Lift on hover, matching `.hover-card`. Only cards that already opt into
+   a shadow transition are affected. */
+.dashboard-scope [class*="bg-card"][class*="hover:shadow-lift"] {
+  transition:
+    transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+    border-color 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.dashboard-scope [class*="bg-card"][class*="hover:shadow-lift"]:hover {
+  transform: translateY(-4px);
+  border-color: rgba(0, 212, 170, 0.2);
+}
+
+@media (prefers-reduced-motion: reduce), (pointer: coarse) {
+  /* Touch has no hover state to lift out of, and the transform only
+     causes jitter on tap. */
+  .dashboard-scope [class*="bg-card"][class*="hover:shadow-lift"]:hover {
+    transform: none;
+  }
 }
 
 /* ------------------------------------------------------------------ */
@@ -192,27 +266,39 @@
   font-feature-settings: "tnum";
 }
 
-/* Hairline gradient edge used on section headers and the ask panel. */
+/* Hairline gradient edge on section headers and the ask panel. It sweeps
+   now, echoing the shimmer border on the landing page. */
 .dashboard-scope .rule-gradient {
   background: linear-gradient(
     90deg,
-    rgba(30, 111, 217, 0.55),
-    rgba(15, 181, 166, 0.45),
-    rgba(124, 92, 252, 0.4),
+    rgba(0, 212, 170, 0.6),
+    rgba(14, 165, 233, 0.5),
+    rgba(168, 85, 247, 0.4),
     transparent
   );
+  background-size: 200% 100%;
+  animation: rule-sweep 8s linear infinite;
 }
 
 .dashboard-scope .glass {
-  background: color-mix(in srgb, var(--card) 82%, transparent);
-  backdrop-filter: blur(14px) saturate(140%);
+  background: rgba(255, 255, 255, 0.03);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  backdrop-filter: blur(20px) saturate(130%);
+}
+
+/* The sticky header is the landing `.nav-glass`, verbatim. */
+.dashboard-scope header.glass {
+  background: rgba(5, 5, 5, 0.7);
+  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
 }
 
 .dashboard-scope .sheen {
   background-image: linear-gradient(
     100deg,
     transparent 20%,
-    color-mix(in srgb, var(--primary) 12%, transparent) 45%,
+    rgba(0, 212, 170, 0.14) 45%,
     transparent 70%
   );
   background-size: 200% 100%;
@@ -224,14 +310,25 @@
 }
 
 .dashboard-scope .scrollbar-slim::-webkit-scrollbar-thumb {
-  background: var(--border);
+  background: rgba(255, 255, 255, 0.12);
   border-radius: 999px;
+}
+
+.dashboard-scope .scrollbar-slim::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 170, 0.35);
 }
 
 /* Recharts inherits SVG focus outlines; keep keyboard focus visible everywhere else. */
 .dashboard-scope :focus-visible {
   outline: 2px solid var(--ring);
   outline-offset: 2px;
+}
+
+/* Recharts paints its cartesian grid from a prop, but axis and tick lines
+   inherit the default dark stroke — pin them to the dark palette. */
+.dashboard-scope .recharts-cartesian-axis-line,
+.dashboard-scope .recharts-cartesian-axis-tick-line {
+  stroke: rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -276,14 +373,16 @@
 
 /* A wide table gives no hint that it scrolls. Fade the right edge while there
    is more to reveal; `local` attachment makes the fade ride the scroll, so it
-   disappears once the reader reaches the end. Scoped to the table wrapper so
-   the tab strip keeps its own background. */
+   disappears once the reader reaches the end. The fade colour is the card
+   ground, which on this theme is near-black rather than white. */
 .dashboard-scope [role="region"][aria-label="Scrollable table"] {
   background:
-    linear-gradient(to right, var(--card), transparent) left center / 20px 100% no-repeat local,
-    linear-gradient(to left, var(--card), transparent) right center / 20px 100% no-repeat local,
-    radial-gradient(farthest-side at 0 50%, rgba(11, 23, 41, 0.13), transparent) left center / 10px 100% no-repeat scroll,
-    radial-gradient(farthest-side at 100% 50%, rgba(11, 23, 41, 0.13), transparent) right center / 10px 100% no-repeat scroll;
+    linear-gradient(to right, #131313, transparent) left center / 24px 100% no-repeat local,
+    linear-gradient(to left, #131313, transparent) right center / 24px 100% no-repeat local,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.6), transparent) left center / 12px 100%
+      no-repeat scroll,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.6), transparent) right center / 12px
+      100% no-repeat scroll;
 }
 
 /*

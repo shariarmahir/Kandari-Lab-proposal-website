@@ -82,7 +82,7 @@ export function UnitEconomicsSection() {
                 tone={stretch ? "bad" : "good"}
                 hint="If one partner shop cannot sign up this many verified users a month, the Month-12 number is fiction"
               />
-              <div className="mt-4 rounded-lg bg-flag/10 p-3 text-xs leading-relaxed text-[#9A5B00]">
+              <div className="mt-4 rounded-lg bg-flag/10 p-3 text-xs leading-relaxed text-flag">
                 Pilot two Collab Centres for one month before you commit this curve to an investor.
                 It is the cheapest test in the whole plan and it validates the largest single
                 assumption.
@@ -178,16 +178,16 @@ function ScenarioRatioChart() {
           <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} iconType="circle" iconSize={8} />
           <Bar dataKey="ltvCac" name="LTV : CAC" radius={[6, 6, 0, 0]} barSize={38} animationDuration={800}>
             {data.map((d) => (
-              <Cell key={d.name} fill={d.ltvCac >= 3 ? "#16A34A" : d.ltvCac >= 1 ? "#F5A524" : "#E5484D"} />
+              <Cell key={d.name} fill={d.ltvCac >= 3 ? "#22C55E" : d.ltvCac >= 1 ? "#F59E0B" : "#EF4444"} />
             ))}
           </Bar>
           <Line
             type="monotone"
             dataKey="payback"
             name="Payback (months)"
-            stroke="#7C5CFC"
+            stroke="#A855F7"
             strokeWidth={2.5}
-            dot={{ r: 3.5, strokeWidth: 0, fill: "#7C5CFC" }}
+            dot={{ r: 3.5, strokeWidth: 0, fill: "#A855F7" }}
             animationDuration={1100}
           />
         </ComposedChart>
@@ -378,17 +378,17 @@ export function ThreeYearSection() {
                       }
                     />
                     <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} iconType="circle" iconSize={8} />
-                    <Bar yAxisId="l" dataKey="revenue" name="Net revenue" fill="#1E6FD9" radius={[6, 6, 0, 0]} animationDuration={800} />
-                    <Bar yAxisId="l" dataKey="grossProfit" name="Gross profit" fill="#0FB5A6" radius={[6, 6, 0, 0]} animationDuration={950} />
-                    <Bar yAxisId="l" dataKey="fixedOpex" name="Fixed opex" fill="#E5484D" radius={[0, 0, 6, 6]} animationDuration={1100} />
+                    <Bar yAxisId="l" dataKey="revenue" name="Net revenue" fill="#00D4AA" radius={[6, 6, 0, 0]} animationDuration={800} />
+                    <Bar yAxisId="l" dataKey="grossProfit" name="Gross profit" fill="#0EA5E9" radius={[6, 6, 0, 0]} animationDuration={950} />
+                    <Bar yAxisId="l" dataKey="fixedOpex" name="Fixed opex" fill="#EF4444" radius={[0, 0, 6, 6]} animationDuration={1100} />
                     <Line
                       yAxisId="r"
                       type="monotone"
                       dataKey="margin"
                       name="EBITDA margin %"
-                      stroke="#7C5CFC"
+                      stroke="#A855F7"
                       strokeWidth={2.5}
-                      dot={{ r: 4, strokeWidth: 0, fill: "#7C5CFC" }}
+                      dot={{ r: 4, strokeWidth: 0, fill: "#A855F7" }}
                       animationDuration={1300}
                     />
                   </ComposedChart>
@@ -472,21 +472,21 @@ export function MarketSection() {
       key: "TAM",
       label: "Bangladesh healthtech, consolidated",
       value: m.tam,
-      color: "#1E6FD9",
+      color: "#00D4AA",
       note: "Sector analyses put consolidated BD healthtech at roughly USD 600–750m, converted at ~120 BDT/USD.",
     },
     {
       key: "SAM",
       label: "Teleconsult + lab + pharmacy + ambulance",
       value: m.sam,
-      color: "#0FB5A6",
+      color: "#0EA5E9",
       note: "28% of TAM. Excludes hospital IT, insurance tech, B2B pharma supply chain and device manufacturing.",
     },
     {
       key: "SOM",
       label: "Dhaka + 7 divisional cities, Years 1–3",
       value: m.som,
-      color: "#7C5CFC",
+      color: "#A855F7",
       note: "35% of SAM. Collab Centres and ambulance dispatch are physical — you cannot serve a market you cannot reach.",
     },
   ];

@@ -137,7 +137,7 @@ const ACCENTS = {
   aura: { text: "text-aura", bg: "bg-aura", soft: "bg-aura/10", ring: "ring-aura/20" },
   collab: { text: "text-collab", bg: "bg-collab", soft: "bg-collab/10", ring: "ring-collab/20" },
   thrive: { text: "text-thrive", bg: "bg-thrive", soft: "bg-thrive/10", ring: "ring-thrive/20" },
-  flag: { text: "text-[#9A5B00]", bg: "bg-flag", soft: "bg-flag/15", ring: "ring-flag/25" },
+  flag: { text: "text-flag", bg: "bg-flag", soft: "bg-flag/15", ring: "ring-flag/25" },
   burn: { text: "text-burn", bg: "bg-burn", soft: "bg-burn/10", ring: "ring-burn/20" },
 } as const;
 
@@ -273,7 +273,7 @@ export function FigureRow({
   const toneClass = {
     default: "text-foreground",
     good: "text-thrive",
-    warn: "text-[#9A5B00]",
+    warn: "text-flag",
     bad: "text-burn",
     muted: "text-muted-foreground",
   }[tone];

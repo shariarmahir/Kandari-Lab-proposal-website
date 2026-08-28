@@ -89,14 +89,14 @@ export function RevenueSection() {
   }));
 
   const mix = [
-    { name: "Collab Centre", value: total(model.months, "revCollab"), color: "#7C5CFC" },
-    { name: "Subscription", value: total(model.months, "revSubscription"), color: "#1E6FD9" },
-    { name: "Aura hardware", value: total(model.months, "revAuraHardware"), color: "#E5484D" },
-    { name: "Lab tests", value: total(model.months, "revLab"), color: "#0FB5A6" },
-    { name: "E-shop", value: total(model.months, "revShop"), color: "#F5A524" },
-    { name: "Consultations", value: total(model.months, "revConsult"), color: "#3B82F6" },
-    { name: "Aura care plans", value: total(model.months, "revAuraCare"), color: "#14B8A6" },
-    { name: "Ambulance", value: total(model.months, "revAmbulance"), color: "#94A3B8" },
+    { name: "Collab Centre", value: total(model.months, "revCollab"), color: "#A855F7" },
+    { name: "Subscription", value: total(model.months, "revSubscription"), color: "#00D4AA" },
+    { name: "Aura hardware", value: total(model.months, "revAuraHardware"), color: "#EF4444" },
+    { name: "Lab tests", value: total(model.months, "revLab"), color: "#0EA5E9" },
+    { name: "E-shop", value: total(model.months, "revShop"), color: "#F59E0B" },
+    { name: "Consultations", value: total(model.months, "revConsult"), color: "#22D3EE" },
+    { name: "Aura care plans", value: total(model.months, "revAuraCare"), color: "#EC4899" },
+    { name: "Ambulance", value: total(model.months, "revAmbulance"), color: "#71717A" },
   ]
     .filter((d) => d.value > 0)
     .sort((a, b) => b.value - a.value);
@@ -140,12 +140,12 @@ export function RevenueSection() {
                   <ComposedChart data={data} margin={{ top: 8, right: 8, left: 4, bottom: 0 }}>
                     <defs>
                       <linearGradient id="gRev" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#1E6FD9" stopOpacity={0.32} />
-                        <stop offset="100%" stopColor="#1E6FD9" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#00D4AA" stopOpacity={0.32} />
+                        <stop offset="100%" stopColor="#00D4AA" stopOpacity={0.02} />
                       </linearGradient>
                       <linearGradient id="gGp" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0FB5A6" stopOpacity={0.3} />
-                        <stop offset="100%" stopColor="#0FB5A6" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#0EA5E9" stopOpacity={0.3} />
+                        <stop offset="100%" stopColor="#0EA5E9" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke={GRID} strokeDasharray="3 3" vertical={false} />
@@ -154,22 +154,22 @@ export function RevenueSection() {
                     <ReferenceLine y={0} stroke={GRID} />
                     <ReferenceLine
                       y={model.months[11].fixedOpex}
-                      stroke="#E5484D"
+                      stroke="#EF4444"
                       strokeDasharray="4 4"
                       strokeOpacity={0.7}
                       label={{
                         value: "fixed opex",
                         position: "insideTopRight",
-                        fill: "#E5484D",
+                        fill: "#EF4444",
                         fontSize: 10,
                       }}
                     />
                     {breakeven ? (
                       <ReferenceLine
                         x={`M${breakeven}`}
-                        stroke="#16A34A"
+                        stroke="#22C55E"
                         strokeDasharray="3 3"
-                        label={{ value: "breakeven", position: "top", fill: "#16A34A", fontSize: 10 }}
+                        label={{ value: "breakeven", position: "insideTop", fill: "#22C55E", fontSize: 10 }}
                       />
                     ) : null}
                     <RTooltip
@@ -185,7 +185,7 @@ export function RevenueSection() {
                       type="monotone"
                       dataKey="netRevenue"
                       name="Net revenue"
-                      stroke="#1E6FD9"
+                      stroke="#00D4AA"
                       strokeWidth={2.5}
                       fill="url(#gRev)"
                       animationDuration={900}
@@ -194,7 +194,7 @@ export function RevenueSection() {
                       type="monotone"
                       dataKey="grossProfit"
                       name="Gross profit"
-                      stroke="#0FB5A6"
+                      stroke="#0EA5E9"
                       strokeWidth={2}
                       fill="url(#gGp)"
                       animationDuration={1100}
@@ -203,9 +203,9 @@ export function RevenueSection() {
                       type="monotone"
                       dataKey="ebitda"
                       name="EBITDA"
-                      stroke="#7C5CFC"
+                      stroke="#A855F7"
                       strokeWidth={2.5}
-                      dot={{ r: 2.5, strokeWidth: 0, fill: "#7C5CFC" }}
+                      dot={{ r: 2.5, strokeWidth: 0, fill: "#A855F7" }}
                       activeDot={{ r: 5 }}
                       animationDuration={1300}
                     />
@@ -343,20 +343,20 @@ export function RunwaySection() {
                   <ComposedChart data={data} margin={{ top: 8, right: 8, left: 4, bottom: 0 }}>
                     <defs>
                       <linearGradient id="gCash" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#16A34A" stopOpacity={0.34} />
-                        <stop offset="100%" stopColor="#16A34A" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#22C55E" stopOpacity={0.34} />
+                        <stop offset="100%" stopColor="#22C55E" stopOpacity={0.02} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke={GRID} strokeDasharray="3 3" vertical={false} />
                     <XAxis dataKey="label" {...axis.x} />
                     <YAxis {...axis.y} tickFormatter={cashAxis} />
-                    <ReferenceLine y={0} stroke="#E5484D" strokeWidth={1.5} />
+                    <ReferenceLine y={0} stroke="#EF4444" strokeWidth={1.5} />
                     <RTooltip content={<ChartTooltip formatter={(n) => bdt(n)} />} />
                     <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} iconType="circle" iconSize={8} />
                     <Bar
                       dataKey="trancheIn"
                       name="Tranche in"
-                      fill="#7C5CFC"
+                      fill="#A855F7"
                       radius={[4, 4, 0, 0]}
                       barSize={22}
                       animationDuration={700}
@@ -365,7 +365,7 @@ export function RunwaySection() {
                       type="monotone"
                       dataKey="closingCash"
                       name="Closing cash"
-                      stroke="#16A34A"
+                      stroke="#22C55E"
                       strokeWidth={2.5}
                       fill="url(#gCash)"
                       animationDuration={1100}
@@ -374,7 +374,7 @@ export function RunwaySection() {
                       type="monotone"
                       dataKey="netCashMovement"
                       name="Net cash movement"
-                      stroke="#F5A524"
+                      stroke="#F59E0B"
                       strokeWidth={2}
                       dot={false}
                       animationDuration={1300}
@@ -487,16 +487,16 @@ export function FunnelSection() {
                   <AreaChart data={funnel} margin={{ top: 8, right: 8, left: 4, bottom: 0 }}>
                     <defs>
                       <linearGradient id="gReg" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#1E6FD9" stopOpacity={0.28} />
-                        <stop offset="100%" stopColor="#1E6FD9" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#00D4AA" stopOpacity={0.28} />
+                        <stop offset="100%" stopColor="#00D4AA" stopOpacity={0.02} />
                       </linearGradient>
                       <linearGradient id="gMau" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0FB5A6" stopOpacity={0.3} />
-                        <stop offset="100%" stopColor="#0FB5A6" stopOpacity={0.02} />
+                        <stop offset="0%" stopColor="#0EA5E9" stopOpacity={0.3} />
+                        <stop offset="100%" stopColor="#0EA5E9" stopOpacity={0.02} />
                       </linearGradient>
                       <linearGradient id="gPay" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#7C5CFC" stopOpacity={0.4} />
-                        <stop offset="100%" stopColor="#7C5CFC" stopOpacity={0.04} />
+                        <stop offset="0%" stopColor="#A855F7" stopOpacity={0.4} />
+                        <stop offset="100%" stopColor="#A855F7" stopOpacity={0.04} />
                       </linearGradient>
                     </defs>
                     <CartesianGrid stroke={GRID} strokeDasharray="3 3" vertical={false} />
@@ -508,7 +508,7 @@ export function FunnelSection() {
                       type="monotone"
                       dataKey="registered"
                       name="Cumulative registered"
-                      stroke="#1E6FD9"
+                      stroke="#00D4AA"
                       strokeWidth={2.5}
                       fill="url(#gReg)"
                       animationDuration={900}
@@ -517,7 +517,7 @@ export function FunnelSection() {
                       type="monotone"
                       dataKey="mau"
                       name="Monthly active"
-                      stroke="#0FB5A6"
+                      stroke="#0EA5E9"
                       strokeWidth={2.5}
                       fill="url(#gMau)"
                       animationDuration={1100}
@@ -526,7 +526,7 @@ export function FunnelSection() {
                       type="monotone"
                       dataKey="paying"
                       name="Paying subscribers"
-                      stroke="#7C5CFC"
+                      stroke="#A855F7"
                       strokeWidth={2.5}
                       fill="url(#gPay)"
                       animationDuration={1300}
@@ -578,7 +578,7 @@ export function FunnelSection() {
                       yAxisId="l"
                       dataKey="gtv"
                       name="Gross transaction value"
-                      fill="#CBD5E1"
+                      fill="#3F3F46"
                       radius={[5, 5, 0, 0]}
                       animationDuration={800}
                     />
@@ -586,7 +586,7 @@ export function FunnelSection() {
                       yAxisId="l"
                       dataKey="netRevenue"
                       name="Net revenue kept"
-                      fill="#1E6FD9"
+                      fill="#00D4AA"
                       radius={[5, 5, 0, 0]}
                       animationDuration={1000}
                     />
@@ -595,9 +595,9 @@ export function FunnelSection() {
                       type="monotone"
                       dataKey="takeRate"
                       name="Take rate %"
-                      stroke="#F5A524"
+                      stroke="#F59E0B"
                       strokeWidth={2.5}
-                      dot={{ r: 2.5, strokeWidth: 0, fill: "#F5A524" }}
+                      dot={{ r: 2.5, strokeWidth: 0, fill: "#F59E0B" }}
                       animationDuration={1200}
                     />
                   </ComposedChart>
@@ -635,15 +635,15 @@ export function FunnelSection() {
                     <YAxis {...axis.y} tickFormatter={(v) => count(v)} />
                     <RTooltip content={<ChartTooltip formatter={(n) => count(n, 1)} />} />
                     <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} iconType="circle" iconSize={8} />
-                    <Bar dataKey="routed" stackId="v" name="Collab Centre routed" fill="#7C5CFC" animationDuration={800} />
-                    <Bar dataKey="shop" stackId="v" name="E-shop orders" fill="#F5A524" animationDuration={900} />
-                    <Bar dataKey="consult" stackId="v" name="Consultations" fill="#1E6FD9" animationDuration={1000} />
-                    <Bar dataKey="lab" stackId="v" name="Lab bookings" fill="#0FB5A6" animationDuration={1100} />
+                    <Bar dataKey="routed" stackId="v" name="Collab Centre routed" fill="#A855F7" animationDuration={800} />
+                    <Bar dataKey="shop" stackId="v" name="E-shop orders" fill="#F59E0B" animationDuration={900} />
+                    <Bar dataKey="consult" stackId="v" name="Consultations" fill="#00D4AA" animationDuration={1000} />
+                    <Bar dataKey="lab" stackId="v" name="Lab bookings" fill="#0EA5E9" animationDuration={1100} />
                     <Bar
                       dataKey="ambulance"
                       stackId="v"
                       name="Ambulance"
-                      fill="#E5484D"
+                      fill="#EF4444"
                       radius={[5, 5, 0, 0]}
                       animationDuration={1200}
                     />
@@ -712,18 +712,18 @@ export function CostSection() {
                     <YAxis {...axis.y} tickFormatter={costAxis} />
                     <RTooltip content={<ChartTooltip formatter={(n) => bdt(n)} />} />
                     <Legend wrapperStyle={{ fontSize: 12, paddingTop: 8 }} iconType="circle" iconSize={8} />
-                    <Bar dataKey="salaries" stackId="c" name="Salaries" fill="#1E6FD9" animationDuration={700} />
-                    <Bar dataKey="rent" stackId="c" name="Rent + utilities" fill="#60A5FA" animationDuration={800} />
-                    <Bar dataKey="marketing" stackId="c" name="Marketing" fill="#7C5CFC" animationDuration={900} />
-                    <Bar dataKey="bom" stackId="c" name="Aura BOM" fill="#E5484D" animationDuration={1000} />
-                    <Bar dataKey="cloud" stackId="c" name="AI + cloud" fill="#0FB5A6" animationDuration={1100} />
-                    <Bar dataKey="gateway" stackId="c" name="Gateway fees" fill="#F5A524" animationDuration={1200} />
-                    <Bar dataKey="other" stackId="c" name="SMS + app store" fill="#94A3B8" animationDuration={1300} />
+                    <Bar dataKey="salaries" stackId="c" name="Salaries" fill="#00D4AA" animationDuration={700} />
+                    <Bar dataKey="rent" stackId="c" name="Rent + utilities" fill="#38BDF8" animationDuration={800} />
+                    <Bar dataKey="marketing" stackId="c" name="Marketing" fill="#A855F7" animationDuration={900} />
+                    <Bar dataKey="bom" stackId="c" name="Aura BOM" fill="#EF4444" animationDuration={1000} />
+                    <Bar dataKey="cloud" stackId="c" name="AI + cloud" fill="#0EA5E9" animationDuration={1100} />
+                    <Bar dataKey="gateway" stackId="c" name="Gateway fees" fill="#F59E0B" animationDuration={1200} />
+                    <Bar dataKey="other" stackId="c" name="SMS + app store" fill="#71717A" animationDuration={1300} />
                     <Bar
                       dataKey="capex"
                       stackId="c"
                       name="One-time capex"
-                      fill="#0B1729"
+                      fill="#FFFFFF"
                       radius={[5, 5, 0, 0]}
                       animationDuration={1400}
                     />

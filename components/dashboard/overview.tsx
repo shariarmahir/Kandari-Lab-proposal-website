@@ -266,7 +266,7 @@ export function AskPanel() {
                   </span>
                 </div>
               </div>
-              <p className="mt-4 rounded-lg bg-flag/10 p-3 text-xs leading-relaxed text-[#9A5B00]">
+              <p className="mt-4 rounded-lg bg-flag/10 p-3 text-xs leading-relaxed text-flag">
                 Keep the ৳2,500 price — it is what gets Aura onto wrists. But present it as a
                 subsidised acquisition cost recovered through the ৳299/month care plan, not as a
                 product margin. Investors punish founders who show a break-even hardware line as
