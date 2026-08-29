@@ -13,9 +13,9 @@ export function groupBn(value: number): string {
   return `${neg ? "-" : ""}${grouped}${frac ? `.${frac}` : ""}`;
 }
 
-/** Full taka with grouping: "৳12,34,567". */
+/** Full taka with grouping: "BDT 12,34,567". */
 export function bdt(value: number, opts: { sign?: boolean } = {}): string {
-  const s = `৳${groupBn(Math.abs(value))}`;
+  const s = `BDT ${groupBn(Math.abs(value))}`;
   if (value < 0) return `(${s})`;
   return opts.sign && value > 0 ? `+${s}` : s;
 }
@@ -24,10 +24,10 @@ export function bdt(value: number, opts: { sign?: boolean } = {}): string {
 export function bdtCompact(value: number, digits = 2): string {
   const abs = Math.abs(value);
   let s: string;
-  if (abs >= CRORE) s = `৳${(abs / CRORE).toFixed(digits)} Cr`;
-  else if (abs >= LAKH) s = `৳${(abs / LAKH).toFixed(digits)} L`;
-  else if (abs >= 1000) s = `৳${(abs / 1000).toFixed(1)}k`;
-  else s = `৳${abs.toFixed(0)}`;
+  if (abs >= CRORE) s = `BDT ${(abs / CRORE).toFixed(digits)} Cr`;
+  else if (abs >= LAKH) s = `BDT ${(abs / LAKH).toFixed(digits)} L`;
+  else if (abs >= 1000) s = `BDT ${(abs / 1000).toFixed(1)}k`;
+  else s = `BDT ${abs.toFixed(0)}`;
   // Accounting convention, same as the workbook: negatives in parentheses.
   return value < 0 ? `(${s})` : s;
 }

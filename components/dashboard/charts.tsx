@@ -91,11 +91,11 @@ export function RevenueSection() {
   const mix = [
     { name: "Collab Centre", value: total(model.months, "revCollab"), color: "#A855F7" },
     { name: "Subscription", value: total(model.months, "revSubscription"), color: "#00D4AA" },
-    { name: "Aura hardware", value: total(model.months, "revAuraHardware"), color: "#EF4444" },
+    { name: "Sentinel hardware", value: total(model.months, "revAuraHardware"), color: "#EF4444" },
     { name: "Lab tests", value: total(model.months, "revLab"), color: "#0EA5E9" },
     { name: "E-shop", value: total(model.months, "revShop"), color: "#F59E0B" },
     { name: "Consultations", value: total(model.months, "revConsult"), color: "#22D3EE" },
-    { name: "Aura care plans", value: total(model.months, "revAuraCare"), color: "#EC4899" },
+    { name: "Sentinel care plans", value: total(model.months, "revAuraCare"), color: "#EC4899" },
     { name: "Ambulance", value: total(model.months, "revAmbulance"), color: "#71717A" },
   ]
     .filter((d) => d.value > 0)
@@ -334,7 +334,9 @@ export function RunwaySection() {
               <CardTitle>Closing cash by month</CardTitle>
               <CardDescription>
                 Tranche 1 lands in M1, Tranche 2 in M{model.months.findIndex((m) => m.month > 1 && m.trancheIn > 0) + 1}.
-                Between them the balance falls to {bdtCompact(model.months[4].closingCash)}.
+                Between them the balance falls to{" "}
+                {bdtCompact(model.totals.lowestCashMonth.closingCash)} at M
+                {model.totals.lowestCashMonth.month}.
               </CardDescription>
             </CardHeader>
             <CardContent className="pl-0 pr-4">
@@ -419,7 +421,7 @@ export function RunwaySection() {
               <p className="mt-4 rounded-lg bg-primary/5 p-3 text-xs leading-relaxed text-muted-foreground">
                 Month 5 is the pinch point: {bdtCompact(model.months[4].closingCash)} left with no
                 revenue yet. If Tranche 2 slips to Month 7 as the source plan implies, the company
-                runs out of cash in Month 6. That single date is worth more scrutiny than any growth
+                runs out of cash in Month 5. That single date is worth more scrutiny than any growth
                 assumption in this model.
               </p>
             </CardContent>
@@ -715,7 +717,7 @@ export function CostSection() {
                     <Bar dataKey="salaries" stackId="c" name="Salaries" fill="#00D4AA" animationDuration={700} />
                     <Bar dataKey="rent" stackId="c" name="Rent + utilities" fill="#38BDF8" animationDuration={800} />
                     <Bar dataKey="marketing" stackId="c" name="Marketing" fill="#A855F7" animationDuration={900} />
-                    <Bar dataKey="bom" stackId="c" name="Aura BOM" fill="#EF4444" animationDuration={1000} />
+                    <Bar dataKey="bom" stackId="c" name="Sentinel BOM" fill="#EF4444" animationDuration={1000} />
                     <Bar dataKey="cloud" stackId="c" name="AI + cloud" fill="#0EA5E9" animationDuration={1100} />
                     <Bar dataKey="gateway" stackId="c" name="Gateway fees" fill="#F59E0B" animationDuration={1200} />
                     <Bar dataKey="other" stackId="c" name="SMS + app store" fill="#71717A" animationDuration={1300} />
@@ -752,7 +754,7 @@ export function CostSection() {
               <p className="mb-1 mt-4 text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">
                 Variable — added by the model
               </p>
-              <FigureRow label="Aura device BOM" value={bdt(total(model.months, "varAuraBom"))} tone="bad" />
+              <FigureRow label="Sentinel device BOM" value={bdt(total(model.months, "varAuraBom"))} tone="bad" />
               <FigureRow label="Payment gateway (2% of GTV)" value={bdt(total(model.months, "varGateway"))} />
               <FigureRow
                 label="AI inference + cloud"

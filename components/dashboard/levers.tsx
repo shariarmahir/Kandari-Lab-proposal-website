@@ -61,7 +61,7 @@ const LEVERS: LeverSpec[] = [
   {
     key: "consultPerMau",
     label: "Consultations per active user",
-    hint: "Monthly rate. Drives the ৳35 platform take per ৳350 consult.",
+    hint: "Monthly rate. Drives the BDT 35 platform take per BDT 350 consult.",
     min: 0.01,
     max: 0.15,
     step: 0.005,
@@ -69,7 +69,7 @@ const LEVERS: LeverSpec[] = [
   },
   {
     key: "auraMultiplier",
-    label: "Aura unit sales",
+    label: "Sentinel unit sales",
     hint: "Near-zero product margin — this moves cash out almost as fast as it moves revenue in.",
     min: 0,
     max: 3,

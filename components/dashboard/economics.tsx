@@ -46,7 +46,7 @@ export function UnitEconomicsSection() {
       <SectionHeading
         eyebrow="Unit economics"
         title="Where the marketing budget becomes the constraint"
-        note="The locked ৳15,000/month marketing line buys a fixed number of installs. Everything above that has to come off a Collab Centre counter."
+        note="The locked BDT 15,000/month marketing line buys a fixed number of installs. Everything above that has to come off a Collab Centre counter."
         source="Unit_Economics"
         action={
           <Badge variant={stretch ? "warning" : "success"}>
@@ -67,7 +67,7 @@ export function UnitEconomicsSection() {
               <FigureRow
                 label="Paid installs the budget affords"
                 value={count(u.affordablePaidInstalls)}
-                hint={`৳15,000 ÷ ${bdt(u.paidInstallCost)} CPI`}
+                hint={`BDT 15,000 ÷ ${bdt(u.paidInstallCost)} CPI`}
               />
               <FigureRow label="Month-12 new users required" value={count(u.month12NewUsersRequired)} />
               <FigureRow
@@ -127,7 +127,7 @@ export function UnitEconomicsSection() {
                 label="Implied Y1 acquisition spend"
                 value={bdt(u.impliedAcquisitionSpend)}
                 tone="warn"
-                hint="Against a ৳1.20 L marketing line — the gap is field cost absorbed by Collab Centre commission, not cash"
+                hint="Against a BDT 1.20 L marketing line — the gap is field cost absorbed by Collab Centre commission, not cash"
               />
             </CardContent>
           </Card>
@@ -335,7 +335,7 @@ export function ThreeYearSection() {
       <SectionHeading
         eyebrow="Years 1–3"
         title="Driven off the Month-12 exit run-rate, not off hope"
-        note="Years 2 and 3 assume a second raise. The ৳16 lakh funds Year 1 only — to the point where the company is EBITDA positive and can raise on evidence rather than on a deck."
+        note="Years 2 and 3 assume a second raise. The BDT 19.30 lakh funds Year 1 only — to the point where the company is EBITDA positive and can raise on evidence rather than on a deck."
         source="Y2_Y3_Projection"
         action={
           <Badge variant="default">
@@ -496,7 +496,7 @@ export function MarketSection() {
       <SectionHeading
         eyebrow="Market sizing"
         title="Built bottom-up, narrowed on a stated filter at every layer"
-        note="73% of Bangladeshi health spending is already out of pocket. People pay cash for healthcare today — that is the whole opportunity, and it is why an urban household's ৳1,605/month out-of-pocket spend is the ceiling your pricing has to respect."
+        note="73% of Bangladeshi health spending is already out of pocket. People pay cash for healthcare today — that is the whole opportunity, and it is why an urban household's BDT 1,605/month out-of-pocket spend is the ceiling your pricing has to respect."
         source="Market_Sizing"
       />
 

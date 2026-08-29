@@ -3,7 +3,7 @@ import type { Metadata, Viewport } from "next";
 export const metadata: Metadata = {
   title: "Kandari-Lab · Shukh — Investor Data Room",
   description:
-    "Live financial model for Kandari-Lab's Shukh app, Aura device and Collab Centre network. Bottom-up, scenario-driven, BDT.",
+    "Live financial model for Kandari-Lab's Shukh app, Sentinel device and Collab Centre network. Bottom-up, scenario-driven, BDT.",
 };
 
 export const viewport: Viewport = {

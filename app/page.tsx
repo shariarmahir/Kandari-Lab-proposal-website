@@ -48,13 +48,17 @@ export default function Home() {
 
   return (
     <div className="proposal-scope">
-      <HeartBackground />
-      <div className="noise-overlay" />
       <ProposalNav />
 
       <main className="relative z-10">
-        {/* HERO */}
-        <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
+        {/*
+          HERO — 16:6 letterbox. Expressed as a min-height (37.5vw = 6/16) plus
+          vertical padding rather than `aspect-[16/6]`, so a narrow viewport
+          grows the box instead of clipping the title and stat cards.
+        */}
+        <section className="min-h-[100svh] md:min-h-[37.5vw] flex items-center justify-center relative overflow-hidden">
+          <HeartBackground />
+          <div className="noise-overlay" />
           <div
             className="absolute inset-0"
             style={{
@@ -63,42 +67,28 @@ export default function Home() {
             }}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[#050505] z-10" />
-          <div className="max-w-7xl mx-auto px-6 text-center relative z-20 pt-24">
+          <div className="max-w-7xl mx-auto px-5 sm:px-6 text-center relative z-20 pt-28 pb-12 sm:pt-24 sm:pb-0">
             <div className="animate-in">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-8 text-[11px] text-neutral-400 uppercase tracking-[0.15em]">
                 <span className="w-2 h-2 rounded-full bg-kaccent animate-pulse" />
                 Confidential Investor Proposal — 2025
               </div>
             </div>
-            <h1 className="font-bricolage text-5xl sm:text-7xl lg:text-[8rem] xl:text-[9rem] font-bold tracking-tight leading-[0.85] animate-in delay-200">
+            <h1 className="font-bricolage text-[clamp(2.75rem,12vw,4rem)] sm:text-7xl lg:text-[8rem] xl:text-[9rem] font-bold tracking-tight leading-[1.05] sm:leading-[0.9] lg:leading-[0.85] pb-1 animate-in delay-200">
               <span className="text-white">Kandari</span>
               <span className="gradient-text">-Lab</span>
             </h1>
             <p className="font-bricolage text-2xl sm:text-3xl text-neutral-500 mt-3 animate-in delay-300">
               কাণ্ডারী-ল্যাব
             </p>
-            <p className="mt-8 text-lg sm:text-xl text-neutral-400 max-w-3xl mx-auto leading-relaxed animate-in delay-400">
+            <p className="mt-6 text-lg sm:text-xl text-neutral-400 max-w-3xl mx-auto leading-relaxed animate-in delay-400">
               Bangladesh&apos;s <span className="kw kw-box-green">FIRST</span> AI-powered healthtech
               super-app + wearable medical hardware — engineered to{" "}
               <span className="kw kw-box-gold">SAVE LIVES</span> in the{" "}
               <span className="kw kw-box-red">Golden Two Hours</span> and{" "}
               <span className="kw kw-box-blue">OWN THE DATA</span>.
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-4 mt-10 animate-in delay-500">
-              <a
-                href="#invest"
-                className="px-8 py-3.5 rounded-full bg-kaccent text-black font-bold text-sm hover:shadow-[0_0_40px_rgba(0,212,170,0.4)] transition-all duration-500 hover:scale-105 uppercase tracking-wider"
-              >
-                View Investment Terms →
-              </a>
-              <a
-                href="#bangladesh"
-                className="px-8 py-3.5 rounded-full glass text-white font-medium text-sm hover:bg-white/10 transition-all duration-500"
-              >
-                Why Bangladesh Needs This
-              </a>
-            </div>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-20 max-w-4xl mx-auto animate-in delay-700">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10 max-w-4xl mx-auto animate-in delay-700">
               <div className="glass rounded-2xl p-5">
                 <Counter
                   target={90000}
@@ -142,26 +132,39 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-float">
-            <div className="w-6 h-10 rounded-full border border-white/20 flex items-start justify-center p-1.5">
-              <div className="w-1 h-2.5 bg-kaccent rounded-full animate-pulse" />
-            </div>
+        </section>
+
+        {/* HERO CTA — lifted out of the hero so the 16:6 frame stays clean. */}
+        <section className="px-5 sm:px-6 pt-10 pb-16 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-24">
+          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-4">
+            <a
+              href="#invest"
+              className="px-8 py-3.5 rounded-full bg-kaccent text-black font-bold text-sm hover:shadow-[0_0_40px_rgba(0,212,170,0.4)] transition-all duration-500 hover:scale-105 uppercase tracking-wider"
+            >
+              View Investment Terms →
+            </a>
+            <a
+              href="#bangladesh"
+              className="px-8 py-3.5 rounded-full glass text-white font-medium text-sm hover:bg-white/10 transition-all duration-500"
+            >
+              Why Bangladesh Needs This
+            </a>
           </div>
         </section>
 
         <Divider />
 
         {/* BANGLADESH */}
-        <section id="bangladesh" className="py-24 lg:py-36 px-6">
+        <section id="bangladesh" className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20 reveal">
+            <div className="text-center mb-12 sm:mb-16 lg:mb-20 reveal">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass mb-6">
                 <span className="text-lg">🇧🇩</span>
                 <span className="text-[11px] text-neutral-400 uppercase tracking-[0.15em]">
                   For 175 Million People
                 </span>
               </div>
-              <h2 className="font-bricolage text-4xl lg:text-7xl font-bold tracking-tight leading-[0.95]">
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold tracking-tight leading-[1.1] sm:leading-[1.05] lg:leading-[0.95]">
                 Bangladesh <span className="gradient-red">Cannot Wait</span>
                 <br />
                 <span className="text-neutral-500 text-3xl lg:text-5xl">
@@ -175,9 +178,9 @@ export default function Home() {
                 understands.
               </p>
             </div>
-            <div className="grid lg:grid-cols-2 gap-8 mb-16">
+            <div className="grid lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 mb-16">
               <div className="reveal-left">
-                <div className="glass-strong rounded-3xl p-8 lg:p-10 h-full scan-effect">
+                <div className="glass-strong rounded-3xl p-5 sm:p-6 md:p-8 lg:p-10 h-full scan-effect">
                   <h3 className="font-bricolage text-2xl font-semibold mb-2">
                     Economic Growth Trajectory
                   </h3>
@@ -187,7 +190,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="reveal-right">
-                <div className="glass-strong rounded-3xl p-8 lg:p-10 h-full scan-effect">
+                <div className="glass-strong rounded-3xl p-5 sm:p-6 md:p-8 lg:p-10 h-full scan-effect">
                   <h3 className="font-bricolage text-2xl font-semibold mb-2">
                     Healthcare Spending Explosion
                   </h3>
@@ -200,23 +203,23 @@ export default function Home() {
             <h3 className="font-bricolage text-3xl font-semibold text-center mb-12 reveal">
               How <span className="gradient-text">Every Bangladeshi</span> Wins
             </h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
-              <div className="glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "100ms" }}>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6 mb-16">
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "100ms" }}>
                 <div className="text-3xl mb-4">👨‍👩‍👧‍👦</div>
                 <h4 className="font-bricolage text-xl font-semibold mb-3">
                   A Family&apos;s <span className="kw kw-box-green">Financial Shield</span>
                 </h4>
                 <p className="text-sm text-neutral-400 leading-relaxed mb-4">
-                  Average household spends <span className="kw kw-box-red">৳1,605/month</span>. Shukh
-                  at <span className="kw kw-box-green">৳250/month</span> replaces{" "}
+                  Average household spends <span className="kw kw-box-red">BDT 1,605/month</span>. Shukh
+                  at <span className="kw kw-box-green">BDT 250/month</span> replaces{" "}
                   <span className="kw kw-box-gold">84%</span> with AI early detection.
                 </p>
                 <div className="glass rounded-lg p-3 text-center">
                   <div className="text-xs text-neutral-500">Monthly Savings</div>
-                  <div className="text-2xl font-light font-bricolage text-kgreen mt-1">~৳1,355</div>
+                  <div className="text-2xl font-light font-bricolage text-kgreen mt-1">~BDT 1,355</div>
                 </div>
               </div>
-              <div className="glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "200ms" }}>
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "200ms" }}>
                 <div className="text-3xl mb-4">🫀</div>
                 <h4 className="font-bricolage text-xl font-semibold mb-3">
                   A Patient&apos;s <span className="kw kw-box-red">Second Chance</span>
@@ -231,7 +234,7 @@ export default function Home() {
                   <div className="text-2xl font-light font-bricolage text-kaccent mt-1">+30-40%</div>
                 </div>
               </div>
-              <div className="glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "300ms" }}>
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "300ms" }}>
                 <div className="text-3xl mb-4">👩‍💻</div>
                 <h4 className="font-bricolage text-xl font-semibold mb-3">
                   A Youth&apos;s <span className="kw kw-box-blue">Launchpad</span>
@@ -245,7 +248,7 @@ export default function Home() {
                   <div className="text-2xl font-light font-bricolage text-kaccent2 mt-1">4+</div>
                 </div>
               </div>
-              <div className="glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "400ms" }}>
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "400ms" }}>
                 <div className="text-3xl mb-4">👵</div>
                 <h4 className="font-bricolage text-xl font-semibold mb-3">
                   A Parent&apos;s <span className="kw kw-box-gold">Digital Caregiver</span>
@@ -259,7 +262,7 @@ export default function Home() {
                   <div className="text-2xl font-light font-bricolage text-kgold mt-1">Millions</div>
                 </div>
               </div>
-              <div className="glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "500ms" }}>
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "500ms" }}>
                 <div className="text-3xl mb-4">🤰</div>
                 <h4 className="font-bricolage text-xl font-semibold mb-3">
                   A Mother&apos;s <span className="kw kw-box-green">Safe Passage</span>
@@ -273,7 +276,7 @@ export default function Home() {
                   <div className="text-2xl font-light font-bricolage text-kred mt-1">~5,200</div>
                 </div>
               </div>
-              <div className="glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "600ms" }}>
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "600ms" }}>
                 <div className="text-3xl mb-4">🏪</div>
                 <h4 className="font-bricolage text-xl font-semibold mb-3">
                   A Shopkeeper&apos;s <span className="kw kw-box-gold">Revenue Engine</span>
@@ -285,12 +288,12 @@ export default function Home() {
                 </p>
                 <div className="glass rounded-lg p-3 text-center">
                   <div className="text-xs text-neutral-500">Extra Income/Month</div>
-                  <div className="text-2xl font-light font-bricolage text-kgreen mt-1">~৳20,000</div>
+                  <div className="text-2xl font-light font-bricolage text-kgreen mt-1">~BDT 20,000</div>
                 </div>
               </div>
             </div>
             <div className="reveal-scale">
-              <div className="shimmer-border glass-strong rounded-3xl p-8 lg:p-12">
+              <div className="shimmer-border glass-strong rounded-3xl p-5 sm:p-7 md:p-8 lg:p-12">
                 <h3 className="font-bricolage text-2xl font-semibold mb-2 text-center">
                   Ultimate <span className="gradient-text">Self-Growth Multiplier</span>
                 </h3>
@@ -305,18 +308,18 @@ export default function Home() {
         <Divider accent="rgba(239,68,68,0.15)" />
 
         {/* PROBLEM */}
-        <section id="problem" className="py-24 lg:py-36 px-6">
+        <section id="problem" className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20 reveal">
+            <div className="text-center mb-12 sm:mb-16 lg:mb-20 reveal">
               <span className="text-[11px] uppercase tracking-[0.2em] text-kred/80 font-semibold">
                 The Crisis
               </span>
-              <h2 className="font-bricolage text-4xl lg:text-7xl font-bold mt-4 tracking-tight leading-[0.95]">
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-4 tracking-tight leading-[1.1] sm:leading-[1.05] lg:leading-[0.95]">
                 Healthcare Is <span className="gradient-red">Systematically Failing</span>
               </h2>
             </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              <div className="problem-glow glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "100ms" }}>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 lg:gap-6">
+              <div className="problem-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "100ms" }}>
                 <div className="w-12 h-12 rounded-xl bg-kred/10 flex items-center justify-center mb-6">
                   <HeartCrack className="w-6 h-6 text-kred" />
                 </div>
@@ -329,7 +332,7 @@ export default function Home() {
                   Patients die from <span className="kw kw-red">nothing but lost time</span>.
                 </p>
               </div>
-              <div className="problem-glow glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "200ms" }}>
+              <div className="problem-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "200ms" }}>
                 <div className="w-12 h-12 rounded-xl bg-kred/10 flex items-center justify-center mb-6">
                   <Wallet className="w-6 h-6 text-kred" />
                 </div>
@@ -339,11 +342,11 @@ export default function Home() {
                 <p className="text-neutral-400 text-sm leading-relaxed">
                   World Bank data: <span className="kw kw-red">among the highest globally</span> and{" "}
                   <span className="kw kw-box-red">STILL RISING</span>. Average:{" "}
-                  <span className="kw kw-box-gold">৳1,605/month</span> with{" "}
+                  <span className="kw kw-box-gold">BDT 1,605/month</span> with{" "}
                   <span className="kw kw-box-red">ZERO tech</span> to optimize.
                 </p>
               </div>
-              <div className="problem-glow glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "300ms" }}>
+              <div className="problem-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "300ms" }}>
                 <div className="w-12 h-12 rounded-xl bg-kred/10 flex items-center justify-center mb-6">
                   <ScanSearch className="w-6 h-6 text-kred" />
                 </div>
@@ -356,7 +359,7 @@ export default function Home() {
                   <span className="kw kw-red">10-50x more</span>.
                 </p>
               </div>
-              <div className="problem-glow glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "400ms" }}>
+              <div className="problem-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "400ms" }}>
                 <div className="w-12 h-12 rounded-xl bg-kred/10 flex items-center justify-center mb-6">
                   <Droplets className="w-6 h-6 text-kred" />
                 </div>
@@ -369,7 +372,7 @@ export default function Home() {
                   <span className="kw kw-red">unstructured, unusable</span>.
                 </p>
               </div>
-              <div className="problem-glow glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "500ms" }}>
+              <div className="problem-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "500ms" }}>
                 <div className="w-12 h-12 rounded-xl bg-kred/10 flex items-center justify-center mb-6">
                   <Baby className="w-6 h-6 text-kred" />
                 </div>
@@ -381,7 +384,7 @@ export default function Home() {
                   deaths/year. Autism pathways <span className="kw kw-box-red">don&apos;t exist</span>.
                 </p>
               </div>
-              <div className="problem-glow glass rounded-2xl p-8 hover-card reveal" style={{ transitionDelay: "600ms" }}>
+              <div className="problem-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 hover-card reveal" style={{ transitionDelay: "600ms" }}>
                 <div className="w-12 h-12 rounded-xl bg-kred/10 flex items-center justify-center mb-6">
                   <Pill className="w-6 h-6 text-kred" />
                 </div>
@@ -416,21 +419,21 @@ export default function Home() {
         <Divider />
 
         {/* SOLUTION */}
-        <section id="solution" className="py-24 lg:py-36 px-6">
+        <section id="solution" className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20 reveal">
+            <div className="text-center mb-12 sm:mb-16 lg:mb-20 reveal">
               <span className="text-[11px] uppercase tracking-[0.2em] text-kaccent/80 font-semibold">
                 The Architecture
               </span>
-              <h2 className="font-bricolage text-4xl lg:text-7xl font-bold mt-4 tracking-tight leading-[0.95]">
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-4 tracking-tight leading-[1.1] sm:leading-[1.05] lg:leading-[0.95]">
                 One Ecosystem.
                 <br />
                 <span className="gradient-text">Every Problem. Solved.</span>
               </h2>
             </div>
-            <div className="grid lg:grid-cols-2 gap-8 mb-12">
+            <div className="grid lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 mb-12">
               <div className="reveal-left">
-                <div className="solution-glow glass rounded-2xl p-8 h-full scan-effect">
+                <div className="solution-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 h-full scan-effect">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-10 h-10 rounded-lg bg-kaccent/10 flex items-center justify-center">
                       <Smartphone className="w-5 h-5 text-kaccent" />
@@ -470,7 +473,7 @@ export default function Home() {
                 </div>
               </div>
               <div className="reveal-right">
-                <div className="solution-glow glass rounded-2xl p-8 h-full scan-effect">
+                <div className="solution-glow glass rounded-2xl p-5 sm:p-6 lg:p-8 h-full scan-effect">
                   <div className="flex items-center gap-3 mb-6">
                     <div className="w-10 h-10 rounded-lg bg-kaccent2/10 flex items-center justify-center">
                       <Watch className="w-5 h-5 text-kaccent2" />
@@ -491,8 +494,8 @@ export default function Home() {
                     <div className="flex items-center gap-3 text-sm">
                       <CheckCircle2 className="w-4 h-4 text-kaccent2 flex-shrink-0" />
                       <span className="text-neutral-300">
-                        Retail: <span className="kw kw-box-gold">৳2,500</span> | Care:{" "}
-                        <span className="kw kw-box-gold">৳299/mo</span>
+                        Retail: <span className="kw kw-box-gold">BDT 2,500</span> | Care:{" "}
+                        <span className="kw kw-box-gold">BDT 299/mo</span>
                       </span>
                     </div>
                     <div className="flex items-center gap-3 text-sm">
@@ -512,8 +515,8 @@ export default function Home() {
               </div>
             </div>
             <div className="reveal-scale">
-              <div className="shimmer-border glass-strong rounded-3xl p-8 lg:p-12">
-                <div className="grid lg:grid-cols-3 gap-8">
+              <div className="shimmer-border glass-strong rounded-3xl p-5 sm:p-7 md:p-8 lg:p-12">
+                <div className="grid lg:grid-cols-3 gap-5 sm:gap-6 lg:gap-8">
                   <div className="lg:col-span-1">
                     <div className="flex items-center gap-3 mb-4">
                       <div className="w-10 h-10 rounded-lg bg-purple-500/10 flex items-center justify-center">
@@ -568,14 +571,14 @@ export default function Home() {
         <Divider />
 
         {/* MARKET */}
-        <section className="py-24 lg:py-32 px-6">
+        <section className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20 reveal">
+            <div className="text-center mb-12 sm:mb-16 lg:mb-20 reveal">
               <span className="text-[11px] uppercase tracking-[0.2em] text-kgold/80 font-semibold">
                 Market
               </span>
-              <h2 className="font-bricolage text-4xl lg:text-7xl font-bold mt-4 tracking-tight leading-[0.95]">
-                <span className="gradient-gold">৳9,000 Cr</span> TAM
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-4 tracking-tight leading-[1.1] sm:leading-[1.05] lg:leading-[0.95]">
+                <span className="gradient-gold">BDT 9,000 Cr</span> TAM
                 <br />
                 <span className="text-neutral-500 text-2xl lg:text-4xl">
                   We need <span className="kw kw-box-green">0.014%</span> Year 1
@@ -587,7 +590,7 @@ export default function Home() {
                 <div className="glass rounded-2xl p-6">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm text-neutral-400">TAM</span>
-                    <span className="font-bricolage text-xl font-semibold">৳9,000 Cr</span>
+                    <span className="font-bricolage text-xl font-semibold">BDT 9,000 Cr</span>
                   </div>
                   <div className="w-full h-3 rounded-full bg-white/5 overflow-hidden">
                     <div
@@ -599,7 +602,7 @@ export default function Home() {
                 <div className="glass rounded-2xl p-6">
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm text-neutral-400">SAM</span>
-                    <span className="font-bricolage text-xl font-semibold">৳2,520 Cr</span>
+                    <span className="font-bricolage text-xl font-semibold">BDT 2,520 Cr</span>
                   </div>
                   <div className="w-full h-3 rounded-full bg-white/5 overflow-hidden">
                     <div
@@ -612,7 +615,7 @@ export default function Home() {
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-sm text-neutral-400">SOM</span>
                     <span className="font-bricolage text-xl font-semibold gradient-gold">
-                      ৳882 Cr
+                      BDT 882 Cr
                     </span>
                   </div>
                   <div className="w-full h-3 rounded-full bg-white/5 overflow-hidden">
@@ -630,28 +633,28 @@ export default function Home() {
         <Divider />
 
         {/* FINANCIALS */}
-        <section id="financial" className="py-24 lg:py-36 px-6">
+        <section id="financial" className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20 reveal">
+            <div className="text-center mb-12 sm:mb-16 lg:mb-20 reveal">
               <span className="text-[11px] uppercase tracking-[0.2em] text-kaccent/80 font-semibold">
                 Financials
               </span>
-              <h2 className="font-bricolage text-4xl lg:text-7xl font-bold mt-4 tracking-tight leading-[0.95]">
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-4 tracking-tight leading-[1.1] sm:leading-[1.05] lg:leading-[0.95]">
                 The <span className="gradient-text">Numbers</span>
               </h2>
             </div>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-16">
               <div className="metric-card glass rounded-2xl p-6 reveal">
                 <div className="text-[10px] text-neutral-500 uppercase tracking-wider mb-2">
                   Year 1 Revenue
                 </div>
-                <div className="text-3xl font-light font-bricolage text-white">৳12.60L</div>
+                <div className="text-3xl font-light font-bricolage text-white">BDT 12.60L</div>
               </div>
               <div className="metric-card glass rounded-2xl p-6 reveal">
                 <div className="text-[10px] text-neutral-500 uppercase tracking-wider mb-2">
                   Year 3 Revenue
                 </div>
-                <div className="text-3xl font-light font-bricolage gradient-text">৳281.13L</div>
+                <div className="text-3xl font-light font-bricolage gradient-text">BDT 281.13L</div>
               </div>
               <div className="metric-card glass rounded-2xl p-6 reveal">
                 <div className="text-[10px] text-neutral-500 uppercase tracking-wider mb-2">
@@ -666,8 +669,8 @@ export default function Home() {
                 <div className="text-3xl font-light font-bricolage text-kaccent">5.80x</div>
               </div>
             </div>
-            <div className="grid lg:grid-cols-2 gap-8 mb-16">
-              <div className="glass rounded-2xl p-6 lg:p-8 reveal-left">
+            <div className="grid lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 mb-16">
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 reveal-left">
                 <h3 className="font-bricolage text-lg font-semibold mb-6">
                   Monthly Revenue — <span className="kw kw-box-green">Y1</span>
                 </h3>
@@ -675,7 +678,7 @@ export default function Home() {
                   <RevenueChart />
                 </div>
               </div>
-              <div className="glass rounded-2xl p-6 lg:p-8 reveal-right">
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 reveal-right">
                 <h3 className="font-bricolage text-lg font-semibold mb-6">
                   Breakdown — <span className="kw kw-box-blue">8 Streams</span>
                 </h3>
@@ -702,15 +705,15 @@ export default function Home() {
                     <tbody>
                       <tr>
                         <td className="py-4 pr-8 font-medium text-white">Net Revenue</td>
-                        <td className="py-4 pr-8 text-right">৳12.60L</td>
-                        <td className="py-4 pr-8 text-right">৳108.13L</td>
-                        <td className="py-4 text-right gradient-text font-semibold">৳281.13L</td>
+                        <td className="py-4 pr-8 text-right">BDT 12.60L</td>
+                        <td className="py-4 pr-8 text-right">BDT 108.13L</td>
+                        <td className="py-4 text-right gradient-text font-semibold">BDT 281.13L</td>
                       </tr>
                       <tr>
                         <td className="py-4 pr-8 text-neutral-400">Gross Profit</td>
-                        <td className="py-4 pr-8 text-right">৳6.56L</td>
-                        <td className="py-4 pr-8 text-right">৳77.85L</td>
-                        <td className="py-4 text-right">৳213.66L</td>
+                        <td className="py-4 pr-8 text-right">BDT 6.56L</td>
+                        <td className="py-4 pr-8 text-right">BDT 77.85L</td>
+                        <td className="py-4 text-right">BDT 213.66L</td>
                       </tr>
                       <tr>
                         <td className="py-4 pr-8 text-neutral-400">Gross Margin</td>
@@ -720,16 +723,16 @@ export default function Home() {
                       </tr>
                       <tr>
                         <td className="py-4 pr-8 text-neutral-400">Fixed Opex</td>
-                        <td className="py-4 pr-8 text-right text-kred">-৳13.20L</td>
-                        <td className="py-4 pr-8 text-right text-kred">-৳54.00L</td>
-                        <td className="py-4 text-right text-kred">-৳168.00L</td>
+                        <td className="py-4 pr-8 text-right text-kred">-BDT 13.20L</td>
+                        <td className="py-4 pr-8 text-right text-kred">-BDT 54.00L</td>
+                        <td className="py-4 text-right text-kred">-BDT 168.00L</td>
                       </tr>
                       <tr className="border-t border-white/10">
                         <td className="py-5 pr-8 font-semibold text-white">EBITDA</td>
-                        <td className="py-5 pr-8 text-right text-kred font-semibold">-৳6.64L</td>
-                        <td className="py-5 pr-8 text-right text-kgreen font-semibold">৳23.85L</td>
+                        <td className="py-5 pr-8 text-right text-kred font-semibold">-BDT 6.64L</td>
+                        <td className="py-5 pr-8 text-right text-kgreen font-semibold">BDT 23.85L</td>
                         <td className="py-5 text-right text-kgreen font-semibold text-lg">
-                          ৳45.66L
+                          BDT 45.66L
                         </td>
                       </tr>
                     </tbody>
@@ -737,8 +740,8 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="grid lg:grid-cols-2 gap-8 mt-8">
-              <div className="glass rounded-2xl p-6 lg:p-8 reveal-left">
+            <div className="grid lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8 mt-8">
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 reveal-left">
                 <h3 className="font-bricolage text-lg font-semibold mb-6">
                   Year 1 <span className="kw kw-box-red">Costs</span>
                 </h3>
@@ -746,7 +749,7 @@ export default function Home() {
                   <div>
                     <div className="flex justify-between text-sm mb-1">
                       <span className="text-neutral-400">Fixed Opex</span>
-                      <span>৳13,20,000</span>
+                      <span>BDT 13,20,000</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-white/5">
                       <div
@@ -758,7 +761,7 @@ export default function Home() {
                   <div>
                     <div className="flex justify-between text-sm mb-1">
                       <span className="text-neutral-400">Variable/COGS</span>
-                      <span>৳6,03,844</span>
+                      <span>BDT 6,03,844</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-white/5">
                       <div
@@ -770,7 +773,7 @@ export default function Home() {
                   <div>
                     <div className="flex justify-between text-sm mb-1">
                       <span className="text-neutral-400">Capex</span>
-                      <span>৳2,00,000</span>
+                      <span>BDT 2,00,000</span>
                     </div>
                     <div className="w-full h-2 rounded-full bg-white/5">
                       <div
@@ -781,25 +784,25 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="glass rounded-2xl p-6 lg:p-8 reveal-right">
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 reveal-right">
                 <h3 className="font-bricolage text-lg font-semibold mb-6">
                   <span className="kw kw-box-green">Cash Balance</span>
                 </h3>
                 <div style={{ height: 240 }}>
                   <CashflowChart />
                 </div>
-                <div className="grid grid-cols-3 gap-4 mt-4">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 mt-4">
                   <div className="text-center">
                     <div className="text-[10px] text-neutral-500">M12 Cash</div>
-                    <div className="text-lg font-light font-bricolage text-kgreen">৳7.36L</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-light font-bricolage text-kgreen">BDT 7.36L</div>
                   </div>
                   <div className="text-center">
                     <div className="text-[10px] text-neutral-500">M12 Burn</div>
-                    <div className="text-lg font-light font-bricolage text-kgreen">+৳88K</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-light font-bricolage text-kgreen">+BDT 88K</div>
                   </div>
                   <div className="text-center">
                     <div className="text-[10px] text-neutral-500">Status</div>
-                    <div className="text-lg font-light font-bricolage text-kgreen">Self-Fund</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-light font-bricolage text-kgreen">Self-Fund</div>
                   </div>
                 </div>
               </div>
@@ -810,13 +813,13 @@ export default function Home() {
         <Divider />
 
         {/* TIMELINE */}
-        <section id="timeline" className="py-24 lg:py-36 px-6">
+        <section id="timeline" className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20 reveal">
+            <div className="text-center mb-12 sm:mb-16 lg:mb-20 reveal">
               <span className="text-[11px] uppercase tracking-[0.2em] text-kaccent/80 font-semibold">
                 Roadmap
               </span>
-              <h2 className="font-bricolage text-4xl lg:text-7xl font-bold mt-4 tracking-tight leading-[0.95]">
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-4 tracking-tight leading-[1.1] sm:leading-[1.05] lg:leading-[0.95]">
                 Tree <span className="gradient-text">Timeline</span>
               </h2>
             </div>
@@ -831,7 +834,7 @@ export default function Home() {
                       <span className="kw kw-box-green">Foundation</span>
                     </h4>
                     <p className="text-sm text-neutral-400 mt-2">
-                      <span className="kw kw-box-gold">৳8L</span>. Office, license, equipment.
+                      <span className="kw kw-box-gold">BDT 8L</span>. Office, license, equipment.
                     </p>
                   </div>
                 </div>
@@ -839,7 +842,7 @@ export default function Home() {
                   <div className="timeline-node" />
                 </div>
                 <div className="md:w-1/2 md:pl-12">
-                  <div className="text-[10px] text-neutral-600 font-mono">Capex: ৳2L</div>
+                  <div className="text-[10px] text-neutral-600 font-mono">Capex: BDT 2L</div>
                 </div>
               </div>
               <div className="relative flex flex-col md:flex-row-reverse items-center gap-8 pb-16 reveal">
@@ -863,7 +866,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="md:w-1/2 md:text-right md:pr-12">
-                  <div className="text-[10px] text-neutral-600 font-mono">Burn: ৳1.06L/mo</div>
+                  <div className="text-[10px] text-neutral-600 font-mono">Burn: BDT 1.06L/mo</div>
                 </div>
               </div>
               <div className="relative flex flex-col md:flex-row-reverse items-center gap-8 pb-16 reveal">
@@ -873,7 +876,7 @@ export default function Home() {
                       Month 6 — LAUNCH
                     </span>
                     <h4 className="font-bricolage text-lg font-semibold mt-2">
-                      <span className="kw kw-box-gold">FIRST REVENUE: ৳42,704</span>
+                      <span className="kw kw-box-gold">FIRST REVENUE: BDT 42,704</span>
                     </h4>
                     <p className="text-sm text-neutral-400 mt-2">
                       App v1 live. 8 Centres, 4K users.
@@ -887,7 +890,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="md:w-1/2 md:text-right md:pr-12">
-                  <div className="text-[10px] text-kgold font-mono">First ৳42,704 🎯</div>
+                  <div className="text-[10px] text-kgold font-mono">First BDT 42,704 🎯</div>
                 </div>
               </div>
               <div className="relative flex flex-col md:flex-row-reverse items-center gap-8 pb-16 reveal">
@@ -911,7 +914,7 @@ export default function Home() {
                   />
                 </div>
                 <div className="md:w-1/2 md:text-right md:pr-12">
-                  <div className="text-[10px] text-kgreen font-mono">+৳4,676 🎯</div>
+                  <div className="text-[10px] text-kgreen font-mono">+BDT 4,676 🎯</div>
                 </div>
               </div>
               <div className="relative flex flex-col md:flex-row items-center gap-8 reveal">
@@ -921,7 +924,7 @@ export default function Home() {
                       Month 12 — EXIT
                     </span>
                     <h4 className="font-bricolage text-lg font-semibold mt-2">
-                      <span className="kw kw-box-gold">৳12.60L Y1</span>
+                      <span className="kw kw-box-gold">BDT 12.60L Y1</span>
                     </h4>
                     <p className="text-sm text-neutral-400 mt-2">
                       <span className="kw kw-box-green">30K users</span>. 40 Centres.{" "}
@@ -946,44 +949,44 @@ export default function Home() {
         <Divider />
 
         {/* INVEST */}
-        <section id="invest" className="py-24 lg:py-36 px-6">
+        <section id="invest" className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-20 reveal">
+            <div className="text-center mb-12 sm:mb-16 lg:mb-20 reveal">
               <span className="text-[11px] uppercase tracking-[0.2em] text-kgold/80 font-semibold">
                 The Ask
               </span>
-              <h2 className="font-bricolage text-4xl lg:text-7xl font-bold mt-4 tracking-tight leading-[0.95]">
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-7xl font-bold mt-4 tracking-tight leading-[1.1] sm:leading-[1.05] lg:leading-[0.95]">
                 Investment <span className="gradient-gold">Terms</span>
               </h2>
             </div>
             <div className="max-w-4xl mx-auto reveal-scale">
-              <div className="shimmer-border glass-strong rounded-3xl p-8 lg:p-12">
-                <div className="grid sm:grid-cols-2 gap-8 mb-10">
+              <div className="shimmer-border glass-strong rounded-3xl p-5 sm:p-7 md:p-8 lg:p-12">
+                <div className="grid sm:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-10">
                   <div className="text-center sm:text-left">
                     <div className="text-[10px] text-neutral-500 uppercase tracking-wider mb-2">
                       Ask
                     </div>
-                    <div className="text-5xl font-light font-bricolage gradient-gold">৳16L</div>
+                    <div className="text-4xl sm:text-5xl font-light font-bricolage gradient-gold">BDT 16L</div>
                   </div>
                   <div className="text-center sm:text-left">
                     <div className="text-[10px] text-neutral-500 uppercase tracking-wider mb-2">
                       Equity
                     </div>
-                    <div className="text-5xl font-light font-bricolage text-white">20%</div>
+                    <div className="text-4xl sm:text-5xl font-light font-bricolage text-white">20%</div>
                   </div>
                 </div>
-                <div className="grid grid-cols-3 gap-6 mb-10">
-                  <div className="glass rounded-xl p-4 text-center">
+                <div className="grid grid-cols-3 gap-2 sm:gap-4 lg:gap-6 mb-8 sm:mb-10">
+                  <div className="glass rounded-xl p-3 sm:p-4 text-center">
                     <div className="text-[10px] text-neutral-500 mb-1">Post-Money</div>
-                    <div className="text-lg font-light font-bricolage">৳80L</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-light font-bricolage">BDT 80L</div>
                   </div>
-                  <div className="glass rounded-xl p-4 text-center">
+                  <div className="glass rounded-xl p-3 sm:p-4 text-center">
                     <div className="text-[10px] text-neutral-500 mb-1">Pre-Money</div>
-                    <div className="text-lg font-light font-bricolage">৳64L</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-light font-bricolage">BDT 64L</div>
                   </div>
-                  <div className="glass rounded-xl p-4 text-center">
+                  <div className="glass rounded-xl p-3 sm:p-4 text-center">
                     <div className="text-[10px] text-neutral-500 mb-1">Structure</div>
-                    <div className="text-lg font-light font-bricolage">2 Tranches</div>
+                    <div className="text-sm sm:text-base lg:text-lg font-light font-bricolage">2 Tranches</div>
                   </div>
                 </div>
                 <div
@@ -1020,19 +1023,19 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="mt-16 grid lg:grid-cols-2 gap-8">
-              <div className="glass rounded-2xl p-8 reveal-left">
+            <div className="mt-16 grid lg:grid-cols-2 gap-5 sm:gap-6 lg:gap-8">
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 reveal-left">
                 <h3 className="font-bricolage text-xl font-semibold mb-6">
                   Reality (<span className="kw kw-box-gold">Conservative</span>)
                 </h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between py-2 border-b border-white/5">
                     <span className="text-neutral-400">Y1 Revenue</span>
-                    <span>৳4.80L</span>
+                    <span>BDT 4.80L</span>
                   </div>
                   <div className="flex justify-between py-2 border-b border-white/5">
                     <span className="text-neutral-400">Y1 EBITDA</span>
-                    <span className="text-kred">-৳13.43L</span>
+                    <span className="text-kred">-BDT 13.43L</span>
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-neutral-400">Verdict</span>
@@ -1040,18 +1043,18 @@ export default function Home() {
                   </div>
                 </div>
               </div>
-              <div className="glass rounded-2xl p-8 reveal-right">
+              <div className="glass rounded-2xl p-5 sm:p-6 lg:p-8 reveal-right">
                 <h3 className="font-bricolage text-xl font-semibold mb-6">
                   Expected (<span className="kw kw-box-green">Optimistic</span>)
                 </h3>
                 <div className="space-y-3 text-sm">
                   <div className="flex justify-between py-2 border-b border-white/5">
                     <span className="text-neutral-400">Y1 Revenue</span>
-                    <span>৳28.24L</span>
+                    <span>BDT 28.24L</span>
                   </div>
                   <div className="flex justify-between py-2 border-b border-white/5">
                     <span className="text-neutral-400">Y1 EBITDA</span>
-                    <span className="text-kgreen">+৳1.95L</span>
+                    <span className="text-kgreen">+BDT 1.95L</span>
                   </div>
                   <div className="flex justify-between py-2">
                     <span className="text-neutral-400">Verdict</span>
@@ -1068,13 +1071,13 @@ export default function Home() {
         <Divider />
 
         {/* TEAM — BRAIN NEURON SECTION */}
-        <section className="py-24 lg:py-36 px-6">
+        <section className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center mb-16 reveal">
+            <div className="text-center mb-10 sm:mb-14 lg:mb-16 reveal">
               <span className="text-[11px] uppercase tracking-[0.2em] text-kaccent/80 font-semibold">
                 The Team
               </span>
-              <h2 className="font-bricolage text-4xl lg:text-6xl font-bold mt-4 tracking-tight">
+              <h2 className="font-bricolage text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mt-4 tracking-tight">
                 One Brain. <span className="gradient-text">Four Execution Arms.</span>
               </h2>
               <p className="text-neutral-400 text-lg mt-4 max-w-2xl mx-auto">
@@ -1088,7 +1091,7 @@ export default function Home() {
 
               {/* CEO Card (overlaid on brain) */}
               <div
-                className="team-member-card ceo-card glass rounded-2xl p-5 w-56 hidden md:block"
+                className="team-member-card ceo-card glass rounded-2xl p-5 w-56 hidden lg:block"
                 style={{ left: "50%", top: "50%", transform: "translate(-50%,-50%)" }}
               >
                 <div className="flex items-center gap-3 mb-3">
@@ -1107,7 +1110,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] text-neutral-500">Monthly</span>
-                  <span className="text-sm font-light font-bricolage text-white">৳40,000</span>
+                  <span className="text-sm font-light font-bricolage text-white">BDT 40,000</span>
                 </div>
                 <div className="mt-2 h-px bg-gradient-to-r from-kred/30 via-kred/10 to-transparent" />
                 <p className="text-[10px] text-neutral-500 mt-2">
@@ -1117,7 +1120,7 @@ export default function Home() {
 
               {/* Luban Card */}
               <div
-                className="team-member-card glass rounded-2xl p-5 w-52 hidden md:block"
+                className="team-member-card glass rounded-2xl p-5 w-52 hidden lg:block"
                 style={{ left: "8%", top: "18%", transform: "translate(0,0)" }}
               >
                 <div className="flex items-center gap-3 mb-3">
@@ -1131,7 +1134,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] text-neutral-500">EEE</span>
-                  <span className="text-sm font-light font-bricolage">৳15,000</span>
+                  <span className="text-sm font-light font-bricolage">BDT 15,000</span>
                 </div>
                 <div className="mt-2 h-px bg-white/5" />
                 <p className="text-[10px] text-neutral-500 mt-2">Aura HW · Circuits · IC Design</p>
@@ -1139,7 +1142,7 @@ export default function Home() {
 
               {/* Shabbin Card */}
               <div
-                className="team-member-card glass rounded-2xl p-5 w-52 hidden md:block"
+                className="team-member-card glass rounded-2xl p-5 w-52 hidden lg:block"
                 style={{ right: "8%", top: "18%", transform: "translate(0,0)" }}
               >
                 <div className="flex items-center gap-3 mb-3">
@@ -1153,7 +1156,7 @@ export default function Home() {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] text-neutral-500">CSE</span>
-                  <span className="text-sm font-light font-bricolage">৳25,000</span>
+                  <span className="text-sm font-light font-bricolage">BDT 25,000</span>
                 </div>
                 <div className="mt-2 h-px bg-white/5" />
                 <p className="text-[10px] text-neutral-500 mt-2">CNN · RAG Engine · Backend</p>
@@ -1161,8 +1164,8 @@ export default function Home() {
 
               {/* Nabeel Card */}
               <div
-                className="team-member-card glass rounded-2xl p-5 w-52 hidden md:block"
-                style={{ left: "50%", bottom: "2%", transform: "translate(-50%,0)" }}
+                className="team-member-card glass rounded-2xl p-5 w-52 hidden lg:block"
+                style={{ left: "50%", bottom: "-2%", transform: "translate(-50%,0)" }}
               >
                 <div className="flex items-center gap-3 mb-3">
                   <div className="w-10 h-10 rounded-full bg-gradient-to-br from-kgold to-orange-500 flex items-center justify-center text-black font-bold text-base font-bricolage flex-shrink-0">
@@ -1184,7 +1187,7 @@ export default function Home() {
               </div>
 
               {/* Mobile Team Cards (visible only on small screens) */}
-              <div className="md:hidden space-y-3 mt-4">
+              <div className="lg:hidden space-y-3 mt-4">
                 <div className="ceo-card glass rounded-2xl p-5">
                   <div className="flex items-center gap-3 mb-2">
                     <div className="w-12 h-12 rounded-full bg-gradient-to-br from-kred to-orange-500 flex items-center justify-center text-white font-bold text-lg font-bricolage">
@@ -1199,7 +1202,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] text-neutral-500">Monthly</span>
-                    <span className="text-sm font-light font-bricolage text-white">৳40,000</span>
+                    <span className="text-sm font-light font-bricolage text-white">BDT 40,000</span>
                   </div>
                 </div>
                 <div className="glass rounded-2xl p-5">
@@ -1214,7 +1217,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] text-neutral-500">Monthly</span>
-                    <span className="text-sm font-light font-bricolage">৳15,000</span>
+                    <span className="text-sm font-light font-bricolage">BDT 15,000</span>
                   </div>
                 </div>
                 <div className="glass rounded-2xl p-5">
@@ -1229,7 +1232,7 @@ export default function Home() {
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-[10px] text-neutral-500">Monthly</span>
-                    <span className="text-sm font-light font-bricolage">৳25,000</span>
+                    <span className="text-sm font-light font-bricolage">BDT 25,000</span>
                   </div>
                 </div>
                 <div className="glass rounded-2xl p-5">
@@ -1262,12 +1265,12 @@ export default function Home() {
         </section>
 
         {/* CTA */}
-        <section className="py-24 lg:py-36 px-6 relative overflow-hidden">
+        <section className="py-16 sm:py-20 md:py-28 lg:py-36 px-5 sm:px-6 relative overflow-hidden">
           <div className="absolute inset-0 bg-gradient-to-b from-transparent via-kgold/5 to-transparent" />
           <div className="max-w-3xl mx-auto text-center relative z-10 reveal-scale">
             <div className="shimmer-border glass-strong rounded-3xl p-12 lg:p-16">
               <h2 className="font-bricolage text-4xl lg:text-5xl font-bold mt-4 mb-6 tracking-tight leading-[0.95]">
-                ৳16 Lakh.
+                BDT 16 Lakh.
                 <br />
                 <span className="gradient-gold">20% of Bangladesh&apos;s Health Future.</span>
               </h2>

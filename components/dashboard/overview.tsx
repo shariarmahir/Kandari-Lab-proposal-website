@@ -57,7 +57,8 @@ export function OpenDecisions() {
                 </span>
               </AccordionTrigger>
               <AccordionContent>
-                The second ৳8,00,000 is modelled at Month 6. Release it against evidence instead: app
+                The second BDT 9,65,000 is modelled at Month 5 — not Month 7, because Tranche 1 is fully
+                consumed by the end of Month 5. Release it against evidence: app
                 v1 live, 5,000 registered users, 15 Collab Centres signed. If the milestones are
                 missed the investor simply does not fund Tranche 2 — clean and standard, and it
                 replaces the &ldquo;50/50 walk-away&rdquo; clause in the source plan, which is not an
@@ -176,7 +177,7 @@ export function AskPanel() {
     <section aria-labelledby="the-ask">
       <SectionHeading
         eyebrow="The ask"
-        title="৳16 lakh for 20%, and what it has to buy"
+        title="BDT 19.30 lakh for 20%, and what it has to buy"
         note="Terms are locked to the founder's stated offer. The multiples underneath them are computed from the live model."
         source="Cap_Table_Valuation, Assumptions A"
       />
@@ -190,7 +191,7 @@ export function AskPanel() {
                   label="Investor ask"
                   value={v.ask}
                   format={(n) => bdtCompact(n)}
-                  sub="Two tranches of ৳8.00 L"
+                  sub="Two tranches of BDT 9.65 L"
                 />
                 <AskFigure
                   label="Equity offered"
@@ -229,10 +230,10 @@ export function AskPanel() {
 
               <p className="mt-5 border-t border-border/60 pt-4 text-sm leading-relaxed text-muted-foreground">
                 <strong className="text-foreground">The pre-money argument:</strong> the app is ~70%
-                complete, the CNN model is trained, the RAG agent is built and the Aura prototype
+                complete, the CNN model is trained, the RAG agent is built and the Sentinel prototype
                 works. Rebuilding that from zero in Dhaka is roughly 18–24 developer-months at
-                ৳25–40k plus hardware prototyping — ৳12–20 lakh of replacement cost. That
-                substantiates a large part of the ৳64 lakh pre-money without a single projection.
+                BDT 25–40k plus hardware prototyping — BDT 12–20 lakh of replacement cost. That
+                substantiates a large part of the BDT 77.20 lakh pre-money without a single projection.
               </p>
             </CardContent>
           </Card>
@@ -248,7 +249,7 @@ export function AskPanel() {
                 <AnimatedNumber value={u.auraUnitMarginPct} format={(n) => pct(n, 0)} />
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                gross margin per Aura unit — {bdt(u.auraUnitMargin)} on a {bdt(2500)} device
+                gross margin per Sentinel unit — {bdt(u.auraUnitMargin)} on a {bdt(2500)} device
               </p>
               <div className="mt-4 space-y-2 text-sm">
                 <div className="flex justify-between border-b border-border/50 pb-2">
@@ -267,8 +268,8 @@ export function AskPanel() {
                 </div>
               </div>
               <p className="mt-4 rounded-lg bg-flag/10 p-3 text-xs leading-relaxed text-flag">
-                Keep the ৳2,500 price — it is what gets Aura onto wrists. But present it as a
-                subsidised acquisition cost recovered through the ৳299/month care plan, not as a
+                Keep the BDT 2,500 price — it is what gets Sentinel onto wrists. But present it as a
+                subsidised acquisition cost recovered through the BDT 199/month care plan, not as a
                 product margin. Investors punish founders who show a break-even hardware line as
                 revenue.
               </p>

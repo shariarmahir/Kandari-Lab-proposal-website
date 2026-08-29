@@ -69,6 +69,8 @@ export interface MonthRow {
   varAppStore: number;
   variableCost: number;
   capex: number;
+  /** Phase-1 pilot + DGDA retainer, expensed rather than capitalised. */
+  oneTimeExpensed: number;
   totalCashCost: number;
   // Results
   grossProfit: number;
@@ -134,6 +136,7 @@ export interface ModelOutput {
     fixedOpex: number;
     variableCost: number;
     capex: number;
+    oneTimeExpensed: number;
     totalCashCost: number;
     grossProfit: number;
     grossMargin: number;
@@ -198,7 +201,9 @@ export function runModel(
     const consultations = live ? mau * levers.consultPerMau : 0;
     const labBookings = live ? mau * levers.labPerMau : 0;
     const shopOrders = live ? mau * levers.shopPerMau : 0;
-    const ambulanceBookings = live ? mau * levers.ambulancePerMau : 0;
+    // A ride is indivisible and the workbook books whole rides; carrying the
+    // fraction here is what put each month 36-72 taka off the published figure.
+    const ambulanceBookings = live ? Math.round(mau * levers.ambulancePerMau) : 0;
     const routedPatients = live ? collabCentres * K.routedPerCentre : 0;
 
     const revSubscription = payingSubscribers * K.subscriptionArpu;
@@ -214,6 +219,10 @@ export function runModel(
       revSubscription + revConsult + revLab + revShop + revAmbulance + revCollab + revAuraHardware + revAuraCare;
 
     // GTV is gross money crossing the platform, not company income.
+    // Every taka processed across the platform, which is what the workbook's
+    // 8,222,857 counts -- direct income (Care Plus, the device, the care plan)
+    // included, because it all runs through the same payment gateway and so
+    // all of it attracts the 2% fee.
     const gtv =
       revSubscription +
       consultations * K.consultPrice +
@@ -224,22 +233,42 @@ export function runModel(
       auraUnits * K.auraPrice +
       auraCarePlans * K.auraCarePlan;
 
-    const costSalaries = K.ceoSalary + K.devSalary + K.iotSalary + K.internSalary;
-    const costMarketing = month >= K.launchMonth ? K.marketing : 0;
+    // Fixed opex is phased, not flat: the ops hire joins in Phase 2 and the
+    // marketing line steps up with it. Reproduces the plan's 110,000 /
+    // 125,000 / 155,000 monthly burn exactly.
+    const costSalaries =
+      K.ceoSalary +
+      K.devSalary +
+      K.iotSalary +
+      K.internSalary +
+      (month >= K.opsHireMonth ? K.opsSalary : 0);
+    const costMarketing =
+      month >= K.opsHireMonth
+        ? K.marketingPhase2
+        : month >= K.launchMonth
+          ? K.marketingPhase1
+          : 0;
     const fixedOpex = K.rent + costSalaries + K.utilities + costMarketing;
 
     const varAuraBom = auraUnits * K.auraBom;
     const varGateway = gtv * K.gatewayFee;
-    const varCloudAi = month >= 3 ? K.cloudFixed + mau * K.aiPerMau : 0;
+    // Base cloud, hosting, domain and SSL sit inside the locked utilities line
+    // and are NOT counted again here. Only usage-scaling AI inference is
+    // charged to COGS, because that is the part that grows with users.
+    const varCloudAi = mau * K.aiPerMau;
     const varSms = newRegistrations * K.smsPerSignup;
     const varAppStore = month === 4 ? K.appStoreFee : 0;
     const variableCost = varAuraBom + varGateway + varCloudAi + varSms + varAppStore;
 
     const capex = month === 1 ? K.capex : 0;
-    const totalCashCost = fixedOpex + variableCost + capex;
+    // The Phase-1 200,000 (Sentinel pilot batch + DGDA retainer) is EXPENSED,
+    // not capitalised: a regulatory retainer creates no saleable asset. It
+    // therefore hits EBITDA, while the Phase-0 capex is depreciated instead.
+    const oneTimeExpensed = month === K.phase1OneTimeMonth ? K.phase1OneTime : 0;
+    const totalCashCost = fixedOpex + variableCost + capex + oneTimeExpensed;
 
     const grossProfit = netRevenue - variableCost;
-    const ebitda = grossProfit - fixedOpex;
+    const ebitda = grossProfit - fixedOpex - oneTimeExpensed;
 
     const trancheIn = (month === 1 ? K.tranche1 : 0) + (month === K.tranche2Month ? K.tranche2 : 0);
     const openingCash = cash;
@@ -284,6 +313,7 @@ export function runModel(
       varAppStore,
       variableCost,
       capex,
+      oneTimeExpensed,
       totalCashCost,
       grossProfit,
       grossMargin: netRevenue > 0 ? grossProfit / netRevenue : 0,
@@ -303,9 +333,10 @@ export function runModel(
   const fixedOpex = sum((m) => m.fixedOpex);
   const variableCost = sum((m) => m.variableCost);
   const capex = sum((m) => m.capex);
+  const oneTimeExpensed = sum((m) => m.oneTimeExpensed);
   const totalCashCost = sum((m) => m.totalCashCost);
   const grossProfit = netRevenue - variableCost;
-  const ebitda = grossProfit - fixedOpex;
+  const ebitda = grossProfit - fixedOpex - oneTimeExpensed;
   const last = months[11];
   const exitRunRate = last.netRevenue;
 
@@ -365,7 +396,9 @@ export function runModel(
   };
 
   // --- Unit economics (Unit_Economics tab) ---
-  const affordablePaidInstalls = K.marketing / K.paidInstallCost;
+  // The Month-12 marketing budget is the Phase-2 figure, not the launch one:
+  // 25,000 at 12 BDT a paid install is the hard ceiling on paid acquisition.
+  const affordablePaidInstalls = K.marketingPhase2 / K.paidInstallCost;
   const month12NewUsersRequired = last.newRegistrations;
   const nonPaidUsersNeeded = Math.max(0, month12NewUsersRequired - affordablePaidInstalls);
   const registrationsPerCentre = last.collabCentres > 0 ? nonPaidUsersNeeded / last.collabCentres : 0;
@@ -436,6 +469,7 @@ export function runModel(
       fixedOpex,
       variableCost,
       capex,
+      oneTimeExpensed,
       totalCashCost,
       grossProfit,
       grossMargin: netRevenue > 0 ? grossProfit / netRevenue : 0,

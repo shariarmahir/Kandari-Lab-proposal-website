@@ -51,10 +51,10 @@ export default function DataRoomPage() {
               </p>
               <p className="max-w-4xl">
                 Every figure is computed in the browser from the drivers on the Assumptions tab of{" "}
-                <span className="font-mono">Kandari-Lab_Financial_Model_UPDATE.xlsx</span>. Nothing
+                <span className="font-mono">Kandari-Lab_Financial_Model_2026.xlsx</span>. Nothing
                 is a stored result. Verified against the workbook&rsquo;s own cached values under the
-                Base scenario: Year-1 net revenue ৳12,59,952.96, GTV ৳82,27,208.96, variable cost
-                ৳6,03,844.18, EBITDA (৳6,63,891.22), Month-12 closing cash ৳7,36,108.78.
+                Base scenario: Year-1 net revenue BDT 13,46,837, GTV BDT 82,22,857, variable cost
+                BDT 5,47,507, EBITDA (BDT 9,30,670), Month-12 closing cash BDT 7,99,330.
               </p>
               <p className="mt-3 max-w-4xl">
                 Prepared for Mahir Shariar Mahin, Founder &amp; CEO. Currency BDT. Base date August

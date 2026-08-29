@@ -18,16 +18,16 @@ import { MARKET } from "@/lib/model/assumptions";
 import { Card, CardContent } from "@/components/ui/dashboard/card";
 import { Badge } from "@/components/ui/dashboard/badge";
 import { AnimatedNumber, Reveal } from "./primitives";
-import { bdtCompact, count, pct } from "@/lib/model/format";
+import { axisMoney, bdtCompact, count, pct } from "@/lib/model/format";
 import { useIsMobile } from "./use-breakpoint";
 
 /* ------------------------------------------------------------------ */
 /* Small helpers                                                       */
 /* ------------------------------------------------------------------ */
 
-/** Renders a crore/lakh figure as a bare "৳X,XXX Cr" style string. */
+/** Renders a crore/lakh figure as a bare "BDT X,XXX Cr" style string. */
 function crore(value: number, digits = 0): string {
-  return `৳${(value / 10_000_000).toLocaleString("en-IN", {
+  return `BDT ${(value / 10_000_000).toLocaleString("en-IN", {
     minimumFractionDigits: digits,
     maximumFractionDigits: digits,
   })} Cr`;
@@ -149,7 +149,7 @@ function ThreeYearChart() {
   return (
     <div className="h-[190px] w-full sm:h-[210px]">
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data} margin={{ top: 8, right: 4, bottom: 0, left: mobile ? -18 : -8 }}>
+        <BarChart data={data} margin={{ top: 22, right: 4, bottom: 0, left: mobile ? -18 : -8 }}>
           <XAxis
             dataKey="label"
             axisLine={false}
@@ -161,7 +161,7 @@ function ThreeYearChart() {
             tickLine={false}
             width={mobile ? 42 : 54}
             tick={{ fontSize: mobile ? 9 : 10, fill: "var(--muted-foreground)" }}
-            tickFormatter={(v) => bdtCompact(Number(v), 1)}
+            tickFormatter={(v) => axisMoney(Number(v))}
           />
           <Bar dataKey="value" radius={[6, 6, 0, 0]} animationDuration={1100}>
             <LabelList
@@ -296,7 +296,7 @@ export function OpportunityHero() {
                 <span className="font-semibold text-thrive">
                   {t.firstEbitdaPositiveMonth ?? "—"}
                 </span>{" "}
-                on ৳{(model.valuation.ask / 100_000).toFixed(0)} lakh.
+                on BDT {(model.valuation.ask / 100_000).toFixed(0)} lakh.
               </p>
             </div>
 
@@ -403,7 +403,7 @@ export function OpportunityHero() {
           <div className="mt-6 flex flex-col gap-4 rounded-xl border border-clinic/20 bg-clinic/[0.05] p-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <p className="font-display text-base font-bold leading-tight">
-                ৳{(model.valuation.ask / 100_000).toFixed(0)} lakh for{" "}
+                BDT {(model.valuation.ask / 100_000).toFixed(0)} lakh for{" "}
                 {pct(model.valuation.equity, 0)} — {bdtCompact(model.valuation.postMoney, 1)}{" "}
                 post-money.
               </p>

@@ -1,6 +1,7 @@
 /**
  * Every value below is transcribed directly from
- * Kandari-Lab_Financial_Model_UPDATE.xlsx -> "Assumptions" tab.
+ * Kandari-Lab_Financial_Model_2026.xlsx -> "Assumptions" tab, as published in
+ * Kandari-Lab_Revenue_and_Operational_Cost_Detail.pdf.
  * The cell reference is named on each line so any figure can be audited
  * against the workbook in one step.
  */
@@ -36,7 +37,7 @@ export const SCENARIOS: Record<ScenarioName, ScenarioLevers> = {
   Conservative: {
     regMultiplier: 0.5,
     mauRate: 0.32,
-    payingRate: 0.02,
+    payingRate: 0.018,
     consultPerMau: 0.045,
     labPerMau: 0.02,
     shopPerMau: 0.055,
@@ -49,7 +50,7 @@ export const SCENARIOS: Record<ScenarioName, ScenarioLevers> = {
   Base: {
     regMultiplier: 1.0,
     mauRate: 0.4,
-    payingRate: 0.035,
+    payingRate: 0.03,
     consultPerMau: 0.06,
     labPerMau: 0.03,
     shopPerMau: 0.08,
@@ -62,7 +63,7 @@ export const SCENARIOS: Record<ScenarioName, ScenarioLevers> = {
   Optimistic: {
     regMultiplier: 1.7,
     mauRate: 0.45,
-    payingRate: 0.05,
+    payingRate: 0.045,
     consultPerMau: 0.08,
     labPerMau: 0.042,
     shopPerMau: 0.11,
@@ -86,63 +87,89 @@ export const BASE_VECTORS = {
 
 export const CONSTANTS = {
   // A. Funding & capital structure (LOCKED)
-  investorAsk: 1_600_000, // C9
+  // The ask is the arithmetic sum of the three-phase plan: 640,000 + 825,000
+  // + 465,000 = 1,930,000. Plan and ask reconcile to zero.
+  investorAsk: 1_930_000, // C9
   equityOffered: 0.2, // C10
-  tranche1: 800_000, // C11
-  tranche2: 800_000, // C12
-  tranche2Month: 6, // C13
+  tranche1: 965_000, // C11 - 50% at signing
+  tranche2: 965_000, // C12 - milestone-gated, not calendar-gated
+  // Set to 5, NOT 7: Tranche 1 is fully consumed by the end of Month 5
+  // (640,000 across Phase 0 plus 325,000 in Month 5).
+  tranche2Month: 5, // C13
 
-  // B. Fixed operating expenses (LOCKED - no salaries added)
-  rent: 10_000, // C16
-  ceoSalary: 40_000, // C17
-  devSalary: 25_000, // C18
-  iotSalary: 15_000, // C19
-  internSalary: 0, // C20 - four interns, unpaid
-  utilities: 10_000, // C21
-  marketing: 15_000, // C22 - starts in the launch month
-  capex: 200_000, // C23 - one-time, Month 1
+  // B. Fixed operating expense - PHASED (LOCKED: no salary added, no line invented)
+  // Phase 0 = M1-M4 @ 110,000 · Phase 1 = M5-M9 @ 125,000 · Phase 2 = M10-M12 @ 155,000
+  ceoSalary: 40_000, // C17 - LOCKED
+  devSalary: 25_000, // C18 - LOCKED
+  iotSalary: 20_000, // C19 - raised from 15,000 per the new plan
+  opsSalary: 20_000, // C20 - ops/growth hire, joins in Phase 2
+  opsHireMonth: 10, // Phase 2 start
+  internSalary: 0, // interns are unpaid, carried at zero
+  rent: 15_000, // C21 - raised from 10,000 per the new plan
+  utilities: 10_000, // C22 - base cloud, domain and SSL sit INSIDE this line
+  marketingPhase1: 15_000, // C23 - from the launch month
+  marketingPhase2: 25_000, // C23 - from Month 10
 
-  // C. Variable costs (absent from the source plan, added by the model)
-  gatewayFee: 0.02, // C26
-  cloudFixed: 6_000, // C27 - from Month 3
-  aiPerMau: 4.0, // C28
-  smsPerSignup: 0.6, // C29
-  auraBom: 2_300, // C30
+  // Phase-0 one-time: trade licence, docs, furniture, PC, tooling - CAPITALISED
+  capex: 200_000, // C24 - Month 1
+  // Phase-1 one-time: Sentinel pilot batch + DGDA retainer - EXPENSED
+  // (a regulatory retainer creates no saleable asset)
+  phase1OneTime: 200_000, // C24 - Month 5
+  phase1OneTimeMonth: 5,
+
+  // C. Variable cost / cost of goods sold (absent from the source plan, added here)
+  gatewayFee: 0.02, // C26 - bKash/Nagad/SSLCommerz mid-band
+  aiPerMau: 4.0, // C28 - RAG symptom search + CNN report analysis
+  smsPerSignup: 0.6, // C29 - two OTPs per signup
+  auraBom: 2_350, // C30 - Sentinel Year-1 build cost
+  auraBomTarget: 2_000, // C30 - founder's volume target, modelled from Year 2
   appStoreFee: 12_000, // C31 - Month 4 only
   collabAcqPerUser: 35, // C32
   paidDigitalShare: 0.25, // C33
 
-  // D. Pricing (corrected - see Corrections_Log)
-  subscriptionArpu: 250, // C36
+  // D. Pricing
+  subscriptionArpu: 299, // C36 - Care Plus, single tier
   consultPrice: 350, // C37
-  consultTake: 0.1, // C38
+  consultTake: 0.2, // C38 - doubled from 10% to 20% flat; doctor receives 280
   labBasket: 900, // C39
-  labTake: 0.1, // C40
+  labTake: 0.1, // C40 - LOCKED
   shopBasket: 650, // C41
-  shopTake: 0.05, // C42
+  shopTake: 0.05, // C42 - LOCKED
   ambulanceFare: 1_800, // C43
-  ambulanceTake: 0.1, // C44
+  ambulanceTake: 0.1, // C44 - LOCKED
   collabBasket: 500, // C45
-  collabTake: 0.1, // C46
-  routedPerCentre: 40, // C47
-  auraPrice: 2_500, // C48
-  auraCarePlan: 299, // C49
-  auraCareRetention: 0.9, // C50
+  collabTake: 0.1, // C46 - LOCKED
+  routedPerCentre: 40, // C47 - roughly 1.3 patients a day
+  auraPrice: 2_500, // C48 - LOCKED
+  auraCarePlan: 199, // C49 - reduced from 299 per the new plan
+  auraCareRetention: 0.9, // C50 - 10% monthly churn
 
   // F. Year 2 - Year 3
-  y2FixedOpexMonthly: 450_000, // C66
-  y3FixedOpexMonthly: 1_400_000, // C67
+  y2FixedOpexMonthly: 450_000, // C66 - ~9 FTE on real salaries
+  y3FixedOpexMonthly: 1_400_000, // C67 - divisional + clinical + regulatory
   y2GrossMargin: 0.72, // C68
   y3GrossMargin: 0.76, // C69
 
-  // G. Timeline (LOCKED)
-  launchMonth: 5, // C72
+  // G. Timeline & accounting policy (LOCKED)
+  launchMonth: 5, // C72 - Shukh v1 on Play Store
   firstRevenueMonth: 6, // C73
+  depreciationYears: 3, // C74 - straight line on the Phase-0 capex
 
   // Unit economics inputs (Unit_Economics tab)
-  paidInstallCost: 12, // C5
-  monthlyChurn: 0.04, // C22
+  paidInstallCost: 12, // C5 - Meta CPI for health apps in Bangladesh
+  monthlyChurn: 0.04, // C22 - implies a ~25-month average life
 } as const;
+
+/**
+ * Assumptions!B16:E33 - the phased fixed operating plan, month by month.
+ * Phase 0 M1-M4 = 110,000 · Phase 1 M5-M9 = 125,000 · Phase 2 M10-M12 = 155,000.
+ * Reproduced by the engine rather than hardcoded, so a lever change still flows.
+ */
+export const PHASES = [
+  { name: "Phase 0", from: 1, to: 4, monthlyBurn: 110_000, total: 640_000 },
+  { name: "Phase 1", from: 5, to: 9, monthlyBurn: 125_000, total: 825_000 },
+  { name: "Phase 2", from: 10, to: 12, monthlyBurn: 155_000, total: 465_000 },
+] as const;
 
 /** Market_Sizing tab. */
 export const MARKET = {

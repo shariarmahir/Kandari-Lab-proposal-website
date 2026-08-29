@@ -67,7 +67,7 @@ function useChart(build: (ctx: CanvasRenderingContext2D) => ChartConfiguration) 
   return ref;
 }
 
-const taka = "৳";
+const taka = "BDT ";
 
 export function BdEconChart() {
   const ref = useChart(() => ({

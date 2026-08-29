@@ -15,7 +15,7 @@ export function ProposalNav() {
   const [open, setOpen] = React.useState(false);
 
   return (
-    <nav className="nav-glass fixed top-0 left-0 right-0 z-50 px-6 py-4">
+    <nav className="nav-glass fixed top-0 left-0 right-0 z-50 px-5 sm:px-6 py-3 sm:py-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-kaccent to-kaccent2 flex items-center justify-center animate-pulse-glow">
@@ -58,7 +58,7 @@ export function ProposalNav() {
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label="Toggle navigation"
-          className={`hamburger lg:hidden flex flex-col gap-1.5 p-2${open ? " active" : ""}`}
+          className={`hamburger lg:hidden flex flex-col items-center justify-center gap-1.5 -mr-2 h-11 w-11${open ? " active" : ""}`}
         >
           <span />
           <span />
@@ -66,13 +66,13 @@ export function ProposalNav() {
         </button>
       </div>
       <div
-        className={`nav-glass -mx-6 lg:hidden mt-4 px-6 pb-4 border-t border-white/5 pt-4${open ? "" : " hidden"}`}
+        className={`nav-glass -mx-5 sm:-mx-6 lg:hidden mt-3 sm:mt-4 px-5 sm:px-6 pb-4 border-t border-white/5 pt-4 max-h-[calc(100svh-4rem)] overflow-y-auto${open ? "" : " hidden"}`}
       >
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-1">
           <Link
             href="/data-room"
             onClick={() => setOpen(false)}
-            className="data-room-link flex w-fit items-center gap-2 rounded-full px-4 py-2 text-[11px] font-semibold text-kaccent uppercase tracking-[0.15em]"
+            className="data-room-link flex w-fit min-h-11 items-center gap-2 rounded-full px-4 text-[11px] font-semibold text-kaccent uppercase tracking-[0.15em]"
           >
             <span className="data-room-dot" />
             Data Room
@@ -83,7 +83,7 @@ export function ProposalNav() {
               key={l.href}
               href={l.href}
               onClick={() => setOpen(false)}
-              className="text-sm text-neutral-400 hover:text-white transition-colors"
+              className="flex min-h-11 items-center text-sm text-neutral-400 hover:text-white transition-colors"
             >
               {l.label}
             </a>
@@ -91,7 +91,7 @@ export function ProposalNav() {
           <a
             href="#invest"
             onClick={() => setOpen(false)}
-            className="mt-2 px-5 py-2.5 rounded-full text-sm font-medium bg-kaccent text-black text-center"
+            className="mt-2 flex min-h-11 items-center justify-center px-5 rounded-full text-sm font-medium bg-kaccent text-black"
           >
             Invest Now
           </a>

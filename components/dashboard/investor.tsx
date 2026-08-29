@@ -200,26 +200,26 @@ function OwnershipBar({
 const TERMS = [
   {
     icon: FileSignature,
-    title: "A ৳500 stamp is not a share transfer",
+    title: "A BDT 500 stamp is not a share transfer",
     body: "A non-judicial stamp records a promise. It does not move shares. You need a Share Subscription Agreement, a Shareholders' Agreement, a board resolution allotting shares, and RJSC Form XII filed. Without those the investor owns nothing enforceable and you have taken money against an unregistered claim — the fastest route to a dispute.",
     tone: "danger" as const,
   },
   {
     icon: KeyRound,
     title: "Dual-signature on every withdrawal will kill you",
-    body: "Requiring the investor's signature for a ৳10,000 electricity bill means every routine payment waits on someone else's calendar. Replace it with joint control on tranche release only, a single-signature operating account funded monthly up to ৳1.5 lakh, full monthly reporting, and investor consent above the cap or for any capital item.",
+    body: "Requiring the investor's signature for a BDT 10,000 electricity bill means every routine payment waits on someone else's calendar. Replace it with joint control on tranche release only, a single-signature operating account funded monthly up to BDT 1.5 lakh, full monthly reporting, and investor consent above the cap or for any capital item.",
     tone: "warning" as const,
   },
   {
     icon: ShieldCheck,
     title: "The 50/50 walk-away clause is unenforceable",
-    body: "\"Investor can leave with half the money at 6 months\" is neither equity nor a loan, so it is not a recognised instrument. Replace it with a milestone-gated second tranche: ৳8 lakh at signing, ৳8 lakh on app v1 live plus 5,000 registered users plus 15 Collab Centres signed. Miss the milestones and the investor simply does not fund — clean, standard, no refund fight.",
+    body: "\"Investor can leave with half the money at 6 months\" is neither equity nor a loan, so it is not a recognised instrument. Replace it with a milestone-gated second tranche: BDT 9.65 lakh at signing, BDT 9.65 lakh on app v1 live plus 5,000 registered users plus 15 Collab Centres signed. Miss the milestones and the investor simply does not fund — clean, standard, no refund fight.",
     tone: "warning" as const,
   },
   {
     icon: PenLine,
     title: "Assign the IP to the company before the money lands",
-    body: "The CNN models, the RAG agent, the Aura firmware and the Shukh codebase must sit with the company, not personally with whoever wrote them. Do this before the funds arrive, not after — and write the milestone definitions, the measurement method and the verifier into the agreement while everyone still agrees on what they mean.",
+    body: "The CNN models, the RAG agent, the Sentinel firmware and the Shukh codebase must sit with the company, not personally with whoever wrote them. Do this before the funds arrive, not after — and write the milestone definitions, the measurement method and the verifier into the agreement while everyone still agrees on what they mean.",
     tone: "default" as const,
   },
 ];
